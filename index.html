@@ -1,0 +1,2109 @@
+html = r'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ЕГЭ Профильная Математика 2027 — Школа Пифагора</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #131314;
+  --surface: #1E1F20;
+  --surface-2: #282A2C;
+  --surface-3: #333537;
+  --border: #333639;
+  --text: #E3E3E3;
+  --muted: #9AA0A6;
+  --accent: #A8C7FA;
+  --accent-bg: rgba(168, 199, 250, 0.12);
+  --green: #81C995;
+  --green-bg: rgba(129, 201, 149, 0.14);
+  --amber: #FDD663;
+  --amber-bg: rgba(253, 214, 99, 0.14);
+  --red: #F28B82;
+  --red-bg: rgba(242, 139, 130, 0.14);
+  --purple: #D7AEFB;
+  --purple-bg: rgba(215, 174, 251, 0.14);
+  --tg: #2AABEE;
+  --radius: 14px;
+  --sidebar-w: 300px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font-family: inherit; color: inherit; }
+
+/* TOP HEADER */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 58px;
+  background: rgba(19, 19, 20, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  gap: 12px;
+}
+.top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.burger {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  align-items: center; justify-content: center;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.brand-badge {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: linear-gradient(135deg, #4285F4, #A8C7FA);
+  color: #131314; font-weight: 800; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-tabs {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.nav-tab {
+  border: none; background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  transition: 0.15s;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.nav-tab.active { background: var(--accent-bg); color: var(--accent); font-weight: 600; }
+
+.top-right { display: flex; align-items: center; gap: 8px; }
+.stat-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+}
+.stat-pill.xp { color: var(--amber); }
+.stat-pill.streak { color: #FFB74D; }
+.sync-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+.sync-dot.saving { background: var(--amber); animation: pulse 1s infinite; }
+.sync-dot.offline { background: var(--red); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* LAYOUT */
+.app-shell {
+  display: flex;
+  min-height: calc(100vh - 58px);
+}
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  height: calc(100vh - 58px);
+  position: sticky;
+  top: 58px;
+  overflow-y: auto;
+  padding: 14px 10px 24px;
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
+
+.overall-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.overall-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 6px;
+}
+.overall-title { font-size: 12px; color: var(--muted); font-weight: 500; }
+.overall-pct { font-size: 15px; font-weight: 700; color: var(--accent); }
+.pbar {
+  height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden;
+}
+.pbar-fill {
+  height: 100%; background: linear-gradient(90deg, #4285F4, var(--accent));
+  border-radius: 99px; transition: width 0.25s ease;
+}
+.pbar-fill.green { background: var(--green); }
+.overall-sub {
+  margin-top: 6px; font-size: 11px; color: var(--muted);
+  display: flex; justify-content: space-between;
+}
+.continue-btn {
+  margin-top: 10px;
+  width: 100%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid rgba(168,199,250,0.28);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+  text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.continue-btn:hover { background: rgba(168,199,250,0.2); }
+
+.part-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 10px 10px 6px;
+}
+.sec-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 3px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.12s;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.sec-btn:hover { background: var(--surface-2); }
+.sec-btn.active {
+  background: var(--accent-bg);
+  border-color: rgba(168, 199, 250, 0.3);
+}
+.sec-btn-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.sec-num {
+  font-size: 11px; font-weight: 700;
+  padding: 2px 6px; border-radius: 6px;
+  background: var(--surface-2); color: var(--accent);
+  flex-shrink: 0;
+}
+.sec-btn.active .sec-num { background: var(--accent); color: #131314; }
+.sec-btn.done .sec-num { background: var(--green-bg); color: var(--green); }
+.sec-name {
+  font-size: 13px; font-weight: 500;
+  flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sec-cnt { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+.sec-mini { height: 3px; background: rgba(255,255,255,0.07); border-radius: 99px; overflow: hidden; }
+.sec-mini-fill { height: 100%; background: var(--green); border-radius: 99px; }
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 24px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+.view { display: none; }
+.view.active { display: block; }
+
+/* SECTION HEADER */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.hero-top {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.hero-title {
+  font-size: 21px; font-weight: 700; letter-spacing: -0.3px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.hero-num {
+  font-size: 13px; font-weight: 700;
+  background: var(--accent-bg); color: var(--accent);
+  padding: 3px 9px; border-radius: 8px;
+}
+.hero-desc { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.hero-stats {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  margin-top: 12px; font-size: 12px; color: var(--muted);
+}
+.hero-stats b { color: var(--text); }
+
+/* RESOURCES BAR (PDF + YT) */
+.res-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.res-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 9px;
+  font-size: 12px; font-weight: 500;
+  background: var(--surface-2); border: 1px solid var(--border);
+  cursor: pointer; transition: 0.15s;
+}
+.res-chip:hover { border-color: var(--accent); color: var(--accent); }
+.res-chip.yt { background: rgba(255, 68, 68, 0.12); border-color: rgba(255, 68, 68, 0.3); color: #FF8A80; }
+.res-chip.yt:hover { background: rgba(255, 68, 68, 0.22); }
+.res-chip.pdf { background: rgba(168, 199, 250, 0.08); border-color: rgba(168, 199, 250, 0.22); }
+
+/* FILTER BAR */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.search-box {
+  flex: 1; min-width: 210px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: 0.15s;
+}
+.chip:hover { color: var(--text); border-color: #555; }
+.chip.active { background: var(--accent-bg); color: var(--accent); border-color: rgba(168,199,250,0.45); font-weight: 600; }
+
+/* ACCORDION SUBTOPICS */
+.group-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.group-head {
+  padding: 12px 15px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s;
+}
+.group-head:hover { background: var(--surface-2); }
+.group-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.chevron {
+  font-size: 11px; color: var(--muted);
+  transition: transform 0.18s; width: 16px; text-align: center; flex-shrink: 0;
+}
+.group-card.open .chevron { transform: rotate(90deg); color: var(--accent); }
+.group-title { font-weight: 600; font-size: 14px; }
+.group-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.group-badge {
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  background: var(--bg); padding: 3px 9px; border-radius: 99px;
+}
+.group-badge.all-done { color: var(--green); background: var(--green-bg); }
+.bulk-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px; font-weight: 500;
+  cursor: pointer;
+}
+.bulk-btn:hover { border-color: var(--green); color: var(--green); }
+
+.group-body {
+  display: none;
+  border-top: 1px solid var(--border);
+}
+.group-card.open .group-body { display: block; }
+
+/* LESSON ROW */
+.lesson-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.1s;
+}
+.lesson-row:last-child { border-bottom: none; }
+.lesson-row:hover { background: rgba(255,255,255,0.03); }
+.lesson-row.is-done { opacity: 0.65; }
+.lesson-row.is-done .lesson-title { text-decoration: line-through; color: var(--muted); }
+
+.chk {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 1.5px solid #55595E;
+  background: transparent;
+  cursor: pointer; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: transparent; font-size: 13px; font-weight: 800;
+  transition: 0.12s;
+}
+.chk:hover { border-color: var(--green); }
+.lesson-row.is-done .chk {
+  background: var(--green); border-color: var(--green); color: #131314;
+}
+
+.lesson-info { flex: 1; min-width: 0; }
+.lesson-title-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.lesson-title { font-size: 13.5px; font-weight: 500; word-break: break-word; }
+.tag {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 2px 6px; border-radius: 5px; flex-shrink: 0;
+}
+.tag.theory { background: var(--purple-bg); color: var(--purple); }
+.tag.proto { background: var(--accent-bg); color: var(--accent); }
+.tag.dz { background: var(--amber-bg); color: var(--amber); }
+
+.lesson-meta {
+  font-size: 11.5px; color: var(--muted); margin-top: 2px;
+  display: flex; gap: 10px; align-items: center;
+}
+.tc-toggle {
+  background: none; border: none; color: var(--accent); font-size: 11.5px;
+  cursor: pointer; padding: 0;
+}
+.tc-box {
+  margin-top: 6px; padding: 8px 10px; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 12px; color: var(--muted); white-space: pre-line; line-height: 1.6;
+}
+
+.tg-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 11px; border-radius: 8px;
+  background: rgba(42, 171, 238, 0.14);
+  color: #5CC8FF;
+  border: 1px solid rgba(42, 171, 238, 0.3);
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; flex-shrink: 0;
+  transition: 0.15s;
+}
+.tg-btn:hover { background: rgba(42, 171, 238, 0.25); transform: translateY(-1px); }
+
+/* TRAINER VIEW */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.task-pill {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.task-pill:hover { border-color: var(--accent); }
+.task-pill.active { background: var(--accent-bg); border-color: var(--accent); }
+.task-pill-num { font-size: 12px; font-weight: 700; color: var(--accent); }
+.task-pill-name { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.problem-text {
+  font-size: 15.5px; line-height: 1.65;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.ans-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.ans-input {
+  flex: 1; min-width: 180px; max-width: 280px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600;
+  outline: none;
+}
+.ans-input:focus { border-color: var(--accent); }
+.btn {
+  border: none; border-radius: 10px;
+  padding: 10px 16px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: 0.15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--accent); color: #131314; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(242,139,130,0.3); }
+
+.feedback {
+  margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px;
+}
+.feedback.ok { background: var(--green-bg); border: 1px solid rgba(129,201,149,0.35); color: var(--green); }
+.feedback.err { background: var(--red-bg); border: 1px solid rgba(242,139,130,0.35); color: var(--red); }
+.sol-box {
+  margin-top: 12px; padding: 14px 16px; background: var(--bg);
+  border-left: 3px solid var(--accent); border-radius: 8px;
+  font-size: 13.5px; line-height: 1.65; color: var(--text);
+}
+
+/* CHEATSHEET */
+.cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.cheat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.cheat-card h3 {
+  font-size: 15px; font-weight: 700; color: var(--accent);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.formula-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.formula-list li {
+  background: var(--bg);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.formula-list b { color: var(--amber); font-weight: 600; }
+.f-math {
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  font-size: 14.5px; color: #FFFFFF;
+}
+.trig-table {
+  width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px;
+}
+.trig-table th, .trig-table td {
+  border: 1px solid var(--border); padding: 6px; text-align: center;
+}
+.trig-table th { background: var(--bg); color: var(--accent); }
+
+/* LEADERBOARD & SYNC */
+.lb-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.lb-table th, .lb-table td {
+  padding: 10px 12px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.lb-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.lb-table tr.me { background: var(--accent-bg); }
+.rank-badge {
+  display: inline-flex; width: 24px; height: 24px; border-radius: 7px;
+  align-items: center; justify-content: center; font-weight: 700; font-size: 12px;
+  background: var(--surface-2);
+}
+.rank-1 { background: #FDD663; color: #131314; }
+.rank-2 { background: #CFD8DC; color: #131314; }
+.rank-3 { background: #FFAB91; color: #131314; }
+
+.sync-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+}
+.field-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; display: block; }
+.field-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.text-input {
+  flex: 1; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 9px; padding: 8px 12px; font-size: 13px; outline: none;
+}
+.text-input:focus { border-color: var(--accent); }
+
+/* MODAL */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.75); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; width: 100%; max-width: 820px; overflow: hidden;
+}
+.modal-head {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.yt-wrap { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+.yt-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 200;
+  background: var(--surface-2); border: 1px solid var(--accent);
+  color: var(--text); padding: 10px 16px; border-radius: 11px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  transform: translateY(80px); opacity: 0; transition: 0.22s;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* MOBILE */
+.backdrop {
+  display: none; position: fixed; inset: 0; z-index: 45;
+  background: rgba(0,0,0,0.6);
+}
+.backdrop.open { display: block; }
+
+@media (max-width: 900px) {
+  .burger { display: flex; }
+  .sidebar {
+    position: fixed; left: -320px; top: 58px; z-index: 50;
+    transition: left 0.22s ease;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+  }
+  .sidebar.open { left: 0; }
+  .main { padding: 14px 12px 70px; }
+  .brand span { display: none; }
+  .nav-tab { padding: 6px 9px; font-size: 12px; }
+  .stat-pill.streak { display: none; }
+  .lesson-row { gap: 8px; padding: 9px 11px; }
+  .tg-btn { padding: 6px 9px; font-size: 11.5px; }
+}
+@media (max-width: 520px) {
+  .nav-tabs { gap: 2px; padding: 3px; }
+  .nav-tab { padding: 5px 7px; font-size: 11.5px; }
+  .stat-pill { padding: 4px 8px; font-size: 11px; }
+}
+
+.drop-fallback {
+  text-align: center; padding: 40px 20px;
+  border: 2px dashed var(--border); border-radius: 14px;
+  background: var(--surface); margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-left">
+    <button class="burger" id="burgerBtn" title="Разделы">☰</button>
+    <div class="brand">
+      <div class="brand-badge">π</div>
+      <span>ЕГЭ Профмат · Пифагор</span>
+    </div>
+  </div>
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-view="course">📚 Курс</button>
+    <button class="nav-tab" data-view="trainer">🧮 Тренажёр</button>
+    <button class="nav-tab" data-view="cheats">📖 Формулы</button>
+    <button class="nav-tab" data-view="rank">🏆 Рейтинг</button>
+  </nav>
+  <div class="top-right">
+    <div class="stat-pill streak" id="streakPill" title="Серия дней подряд">🔥 <span>1</span>д</div>
+    <div class="stat-pill xp" id="xpPill" title="Опыт и синхронизация">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="xpVal">0 XP</span>
+    </div>
+  </div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="overall-box">
+      <div class="overall-row">
+        <span class="overall-title">Общий прогресс курса</span>
+        <span class="overall-pct" id="overallPct">0%</span>
+      </div>
+      <div class="pbar"><div class="pbar-fill" id="overallBar" style="width:0%"></div></div>
+      <div class="overall-sub">
+        <span id="overallCnt">0 / 3271 видео</span>
+        <span id="overallHrs">0 / 453.6 ч</span>
+      </div>
+      <button class="continue-btn" id="continueBtn">
+        <span>▶ Продолжить обучение</span>
+        <span id="continueHint" style="opacity:.8">№1</span>
+      </button>
+    </div>
+    <div id="sidebarList"></div>
+  </aside>
+
+  <main class="main">
+    <!-- VIEW 1: COURSE -->
+    <section class="view active" id="view-course">
+      <div id="courseContent">
+        <div class="card" style="text-align:center;color:var(--muted);padding:40px">
+          Загрузка базы уроков Пифагора (3 271 видео)...
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TRAINER -->
+    <section class="view" id="view-trainer">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-title">🧮 Тренажёр ФИПИ (1-я часть №1–12)</div>
+            <div class="hero-desc">Бесконечная генерация прототипов с точными ответами, разборами и очередью работы над ошибками (+10 XP за верный ответ).</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="chip" id="mistakesModeBtn">⚠️ Ошибки (<span id="mistakesCount">0</span>)</button>
+          </div>
+        </div>
+      </div>
+      <div class="trainer-grid" id="trainerGrid"></div>
+      <div class="card" id="trainerCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <span class="hero-num" id="trTaskNum">№1</span>
+            <b id="trTaskTitle" style="margin-left:6px;font-size:15px">Планиметрия</b>
+          </div>
+          <div style="font-size:12px;color:var(--muted)">Решено всего: <b id="trSolvedTotal" style="color:var(--green)">0</b></div>
+        </div>
+        <div class="problem-text" id="trProblemText"></div>
+        <div class="ans-row">
+          <input type="text" class="ans-input" id="trAnsInput" placeholder="Ответ (например: 12,5)" autocomplete="off">
+          <button class="btn btn-primary" id="trCheckBtn">Проверить</button>
+          <button class="btn btn-ghost" id="trNextBtn">Следующая ↻</button>
+          <button class="btn btn-ghost" id="trSolBtn">Решение</button>
+        </div>
+        <div id="trFeedback"></div>
+        <div id="trSolution" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CHEATSHEET -->
+    <section class="view" id="view-cheats">
+      <div class="hero-card">
+        <div class="hero-title">📖 Шпаргалка и формулы ЕГЭ Профмат</div>
+        <div class="hero-desc">Ключевые формулы для 1-й и 2-й части: планиметрия, стереометрия, тригонометрия, логарифмы, производная, рационализация и экономика.</div>
+        <input type="text" class="search-box" id="cheatSearch" placeholder="Поиск по формулам (например: синус, логарифм, пирамида, рационализация)..." style="width:100%;margin-top:12px">
+      </div>
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </section>
+
+    <!-- VIEW 4: RANK & SYNC -->
+    <section class="view" id="view-rank">
+      <div class="sync-grid">
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:12px">👤 Профиль и синхронизация ПК ↔ Телефон</h3>
+          <label class="field-label">Имя в рейтинге</label>
+          <div class="field-row">
+            <input type="text" class="text-input" id="profileNameInput" placeholder="Например: Таир">
+            <button class="btn btn-primary" id="saveNameBtn">Сохранить</button>
+          </div>
+          <label class="field-label">Единый ID профиля (Firebase)</label>
+          <div class="field-row">
+            <input type="text" class="text-input" id="profileIdInput">
+            <button class="btn btn-ghost" id="switchIdBtn">Загрузить</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            <button class="btn btn-primary" id="copySyncBtn">🔗 Ссылка для телефона</button>
+            <button class="btn btn-ghost" id="forceSyncBtn">☁️ Синхронизировать</button>
+            <button class="btn btn-ghost" id="exportJsonBtn">💾 Бэкап</button>
+            <label class="btn btn-ghost" style="cursor:pointer">
+              📂 Импорт <input type="file" id="importJsonInput" accept=".json" style="display:none">
+            </label>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px">
+            Скинь ссылку для телефона себе в Telegram и открой её <b>в браузере</b> (Chrome / Safari) один раз — устройства свяжутся автоматически.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:16px;margin-bottom:12px">📊 Твоя статистика</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px" id="myStatsGrid"></div>
+          <div style="margin-top:14px;font-size:12px;color:var(--muted)">
+            Система XP: <b style="color:var(--purple)">+15 XP</b> теория · <b style="color:var(--accent)">+3 XP</b> видео 1-й части · <b style="color:var(--green)">+12 XP</b> видео 2-й части · <b style="color:var(--amber)">+10 XP</b> задача ФИПИ
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="font-size:16px">🏆 Общий рейтинг (Firebase Live)</h3>
+          <button class="btn btn-ghost" id="refreshLbBtn" style="padding:6px 12px;font-size:12px">↻ Обновить</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ученик</th>
+                <th>Звание</th>
+                <th>XP</th>
+                <th>Видео</th>
+                <th>Задачи</th>
+                <th>Серия</th>
+              </tr>
+            </thead>
+            <tbody id="lbBody">
+              <tr><td colspan="7" style="color:var(--muted);text-align:center;padding:20px">Загрузка рейтинга...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- YOUTUBE MODAL -->
+<div class="modal-bg" id="ytModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <b id="ytModalTitle" style="font-size:14px">Видео YouTube</b>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a id="ytModalExt" href="#" target="_blank" style="font-size:12px;color:var(--accent)">Открыть на YouTube ↗</a>
+        <button id="ytModalClose" class="btn btn-ghost" style="padding:4px 10px">✕</button>
+      </div>
+    </div>
+    <div class="yt-wrap"><iframe id="ytIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ================= CONFIG & STATE =================
+const FB_URL = "https://ege-physics-ff5d8-default-rtdb.europe-west1.firebasedatabase.app";
+const FB_BRANCH = "ege_math_users";
+const LS_KEY = "ege_math_pifagor_v1";
+
+let COURSE = null;
+let ITEM_META = {}; // id -> {part, k, d, secId, title}
+let currentSecId = "t1";
+let currentFilter = "all";
+let searchQuery = "";
+let openGroups = new Set();
+let saveTimer = null;
+
+function genUid() {
+  return "m_" + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+}
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+let state = {
+  uid: genUid(),
+  name: "Таир",
+  done: {},        // lessonId: 1
+  solved: 0,       // trainer tasks solved
+  mistakes: [],    // [{taskNum, text, ans, sol}]
+  streak: 1,
+  lastDay: todayStr(),
+  lastSec: "t1",
+  lastItem: null,
+  updatedAt: Date.now()
+};
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+      if (!state.done) state.done = {};
+      if (!state.mistakes) state.mistakes = [];
+    }
+  } catch (e) {}
+  updateStreak();
+}
+
+function updateStreak() {
+  const today = todayStr();
+  if (!state.lastDay) {
+    state.lastDay = today;
+    state.streak = 1;
+    return;
+  }
+  if (state.lastDay === today) return;
+  const d1 = new Date(state.lastDay + "T00:00:00");
+  const d2 = new Date(today + "T00:00:00");
+  const diff = Math.round((d2 - d1) / 86400000);
+  if (diff === 1) state.streak = (state.streak || 1) + 1;
+  else if (diff > 1) state.streak = 1;
+  state.lastDay = today;
+}
+
+function calcXP() {
+  let xp = (state.solved || 0) * 10;
+  for (const id in state.done) {
+    if (!state.done[id]) continue;
+    const m = ITEM_META[id];
+    if (!m) { xp += 3; continue; }
+    if (m.k === "theory") xp += 15;
+    else if (m.part === 2) xp += 12;
+    else xp += 3;
+  }
+  return xp;
+}
+
+function getRank(xp) {
+  if (xp >= 15000) return "🏆 Сотка";
+  if (xp >= 9000)  return "💎 Олимпиадник";
+  if (xp >= 5000)  return "🔥 Мастер 90+";
+  if (xp >= 2500)  return "⚡ Профи 80+";
+  if (xp >= 1000)  return "📐 Уверенный";
+  if (xp >= 300)   return "✏️ Практик";
+  return "🌱 Старт";
+}
+
+function saveLocal() {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+  updateTopStats();
+}
+
+function setSyncDot(status) {
+  const dot = document.getElementById("syncDot");
+  dot.className = "sync-dot" + (status === "saving" ? " saving" : status === "offline" ? " offline" : "");
+}
+
+function scheduleCloudSave() {
+  saveLocal();
+  setSyncDot("saving");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(pushToFirebase, 700);
+}
+
+async function pushToFirebase() {
+  if (!state.uid) return;
+  setSyncDot("saving");
+  const payload = {
+    uid: state.uid,
+    name: state.name || "Ученик",
+    done: state.done,
+    doneCount: Object.keys(state.done).length,
+    solved: state.solved || 0,
+    xp: calcXP(),
+    streak: state.streak || 1,
+    lastDay: state.lastDay,
+    lastSec: state.lastSec || "t1",
+    lastItem: state.lastItem || null,
+    mistakes: (state.mistakes || []).slice(0, 30),
+    updatedAt: Date.now()
+  };
+  try {
+    const res = await fetch(`${FB_URL}/${FB_BRANCH}/${encodeURIComponent(state.uid)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    setSyncDot("ok");
+  } catch (e) {
+    setSyncDot("offline");
+  }
+}
+
+async function pullFromFirebase(uid, mergeWithLocal = false) {
+  setSyncDot("saving");
+  try {
+    const res = await fetch(`${FB_URL}/${FB_BRANCH}/${encodeURIComponent(uid)}.json`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const cloud = await res.json();
+    if (cloud && typeof cloud === "object") {
+      if (mergeWithLocal && cloud.uid === state.uid) {
+        state.done = Object.assign({}, cloud.done || {}, state.done || {});
+        state.solved = Math.max(state.solved || 0, cloud.solved || 0);
+        if ((cloud.updatedAt || 0) > (state.updatedAt || 0)) {
+          state.name = cloud.name || state.name;
+          state.lastSec = cloud.lastSec || state.lastSec;
+          state.lastItem = cloud.lastItem || state.lastItem;
+        }
+      } else {
+        state.uid = uid;
+        state.name = cloud.name || state.name;
+        state.done = cloud.done || {};
+        state.solved = cloud.solved || 0;
+        state.streak = Math.max(1, cloud.streak || 1);
+        state.lastDay = cloud.lastDay || todayStr();
+        state.lastSec = cloud.lastSec || "t1";
+        state.lastItem = cloud.lastItem || null;
+        state.mistakes = cloud.mistakes || [];
+      }
+      updateStreak();
+      saveLocal();
+      setSyncDot("ok");
+      return true;
+    }
+    setSyncDot("ok");
+    return false;
+  } catch (e) {
+    setSyncDot("offline");
+    return false;
+  }
+}
+
+async function checkUrlSync() {
+  const params = new URLSearchParams(window.location.search);
+  const syncUid = params.get("sync");
+  if (syncUid && syncUid.trim()) {
+    const cleanUid = syncUid.trim();
+    const ok = await pullFromFirebase(cleanUid, false);
+    if (!ok) {
+      state.uid = cleanUid;
+      saveLocal();
+    }
+    // Clean URL so user opens normal link next time
+    const cleanUrl = window.location.origin + window.location.pathname;
+    window.history.replaceState({}, document.title, cleanUrl);
+    showToast("✅ Профиль синхронизирован: " + (state.name || state.uid));
+  } else {
+    // Normal startup: merge with cloud if exists, else push initial
+    const existed = await pullFromFirebase(state.uid, true);
+    if (!existed) pushToFirebase();
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function fmtDur(sec) {
+  if (!sec) return "";
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function esc(str) {
+  return String(str || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ================= COURSE LOADING & RENDERING =================
+async function loadCourseData() {
+  try {
+    const res = await fetch("./lessons.json");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    initCourse(await res.json());
+  } catch (e) {
+    document.getElementById("courseContent").innerHTML = `
+      <div class="drop-fallback">
+        <h3 style="margin-bottom:8px">📂 Не удалось загрузить lessons.json</h3>
+        <p style="color:var(--muted);font-size:13px;max-width:480px;margin:0 auto 14px">
+          Если ты открыл <code>index.html</code> напрямую с диска (<code>file://</code>), браузер блокирует автозагрузку JSON.
+          Выбери файл <code>lessons.json</code> вручную ниже или залей оба файла на GitHub Pages.
+        </p>
+        <label class="btn btn-primary" style="cursor:pointer">
+          Выбрать lessons.json
+          <input type="file" id="manualLessonsFile" accept=".json" style="display:none">
+        </label>
+      </div>`;
+    document.getElementById("manualLessonsFile").onchange = ev => {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { initCourse(JSON.parse(r.result)); } catch(err) { showToast("Ошибка чтения JSON"); }
+      };
+      r.readAsText(f);
+    };
+  }
+}
+
+function initCourse(data) {
+  COURSE = data;
+  ITEM_META = {};
+  for (const s of COURSE.sections) {
+    for (const g of s.groups) {
+      for (const it of g.items) {
+        ITEM_META[it.id] = { part: s.part, k: it.k, d: it.d || 0, secId: s.id, title: it.t };
+      }
+    }
+  }
+  currentSecId = state.lastSec && COURSE.sections.some(s => s.id === state.lastSec) ? state.lastSec : "t1";
+  openDefaultGroupForSection(currentSecId);
+  renderSidebar();
+  renderCourseSection();
+  updateTopStats();
+}
+
+function openDefaultGroupForSection(secId) {
+  openGroups.clear();
+  if (!COURSE) return;
+  const s = COURSE.sections.find(x => x.id === secId);
+  if (!s) return;
+  // Open first group that has unchecked items (or first 2 groups if few)
+  for (let i = 0; i < s.groups.length; i++) {
+    const hasUnchecked = s.groups[i].items.some(it => !state.done[it.id]);
+    if (hasUnchecked) {
+      openGroups.add(`${secId}__${i}`);
+      if (s.groups[i].title.startsWith("Теория") && i + 1 < s.groups.length) {
+        openGroups.add(`${secId}__${i + 1}`);
+      }
+      break;
+    }
+  }
+  if (openGroups.size === 0 && s.groups.length > 0) openGroups.add(`${secId}__0`);
+}
+
+function updateTopStats() {
+  const xp = calcXP();
+  document.getElementById("xpVal").textContent = xp.toLocaleString("ru-RU") + " XP";
+  document.querySelector("#streakPill span").textContent = state.streak || 1;
+  document.getElementById("mistakesCount").textContent = (state.mistakes || []).length;
+  document.getElementById("trSolvedTotal").textContent = state.solved || 0;
+
+  if (!COURSE) return;
+  let total = 0, done = 0, totalSec = 0, doneSec = 0;
+  for (const s of COURSE.sections) {
+    for (const g of s.groups) {
+      for (const it of g.items) {
+        total++;
+        totalSec += (it.d || 0);
+        if (state.done[it.id]) {
+          done++;
+          doneSec += (it.d || 0);
+        }
+      }
+    }
+  }
+  const pct = total ? ((done / total) * 100) : 0;
+  document.getElementById("overallPct").textContent = pct < 10 && pct > 0 ? pct.toFixed(1) + "%" : Math.round(pct) + "%";
+  document.getElementById("overallBar").style.width = pct.toFixed(2) + "%";
+  document.getElementById("overallCnt").textContent = `${done} / ${total} видео`;
+  document.getElementById("overallHrs").textContent = `${(doneSec/3600).toFixed(1)} / ${(totalSec/3600).toFixed(1)} ч`;
+
+  const contSec = COURSE.sections.find(s => s.id === (state.lastSec || "t1")) || COURSE.sections[0];
+  document.getElementById("continueHint").textContent = contSec ? contSec.num : "№1";
+}
+
+function renderSidebar() {
+  if (!COURSE) return;
+  const p1 = COURSE.sections.filter(s => s.part === 1);
+  const p2 = COURSE.sections.filter(s => s.part === 2);
+
+  const renderGroupList = (arr) => arr.map(s => {
+    let tot = 0, dn = 0;
+    for (const g of s.groups) for (const it of g.items) { tot++; if (state.done[it.id]) dn++; }
+    const pct = tot ? Math.round((dn / tot) * 100) : 0;
+    const isAct = s.id === currentSecId ? " active" : "";
+    const isDone = tot > 0 && dn === tot ? " done" : "";
+    return `
+      <button class="sec-btn${isAct}${isDone}" data-sec="${s.id}">
+        <div class="sec-btn-top">
+          <span class="sec-num">${esc(s.num)}</span>
+          <span class="sec-name">${esc(s.name)}</span>
+          <span class="sec-cnt">${dn}/${tot}</span>
+        </div>
+        <div class="sec-mini"><div class="sec-mini-fill" style="width:${pct}%"></div></div>
+      </button>`;
+  }).join("");
+
+  document.getElementById("sidebarList").innerHTML = `
+    <div class="part-label">1-я часть · Задания 1–12</div>
+    ${renderGroupList(p1)}
+    <div class="part-label" style="margin-top:8px">2-я часть · Задания 13–19</div>
+    ${renderGroupList(p2)}
+  `;
+
+  document.querySelectorAll(".sec-btn").forEach(btn => {
+    btn.onclick = () => {
+      currentSecId = btn.dataset.sec;
+      state.lastSec = currentSecId;
+      searchQuery = "";
+      openDefaultGroupForSection(currentSecId);
+      switchView("course");
+      renderSidebar();
+      renderCourseSection();
+      closeMobileMenu();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  });
+}
+
+function renderCourseSection() {
+  if (!COURSE) return;
+  const s = COURSE.sections.find(x => x.id === currentSecId);
+  if (!s) return;
+
+  let tot = 0, dn = 0, totDur = 0, dnDur = 0;
+  for (const g of s.groups) {
+    for (const it of g.items) {
+      tot++; totDur += (it.d || 0);
+      if (state.done[it.id]) { dn++; dnDur += (it.d || 0); }
+    }
+  }
+  const pct = tot ? Math.round((dn / tot) * 100) : 0;
+
+  let resHtml = "";
+  if ((s.yt && s.yt.length) || (s.pdfs && s.pdfs.length)) {
+    const ytBtns = (s.yt || []).map(y => `
+      <button class="res-chip yt" data-yt="${esc(y.url)}" data-yttitle="${esc(y.title)}">
+        ▶ ${esc(y.title)}
+      </button>`).join("");
+    const pdfBtns = (s.pdfs || []).map(p => `
+      <a class="res-chip pdf" href="https://t.me/c/${s.ch}/${p.m}" target="_blank" rel="noopener">
+        📄 ${esc(p.name)}
+      </a>`).join("");
+    resHtml = `<div class="res-row">${ytBtns}${pdfBtns}</div>`;
+  }
+
+  const filters = [
+    ["all", "Все"],
+    ["todo", "Не просмотрено"],
+    ["theory", "Теория"],
+    ["proto", "Прототипы"],
+    ["nodz", "Без ДЗ"],
+    ["dz", "Только ДЗ"]
+  ];
+
+  const q = searchQuery.trim().toLowerCase();
+  let groupsHtml = "";
+  let shownLessons = 0;
+
+  s.groups.forEach((g, gIdx) => {
+    const gKey = `${s.id}__${gIdx}`;
+    const filtered = g.items.filter(it => {
+      if (currentFilter === "todo" && state.done[it.id]) return false;
+      if (currentFilter === "theory" && it.k !== "theory") return false;
+      if (currentFilter === "proto" && it.k !== "proto") return false;
+      if (currentFilter === "nodz" && it.k === "dz") return false;
+      if (currentFilter === "dz" && it.k !== "dz") return false;
+      if (q && !it.t.toLowerCase().includes(q) && !g.title.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (filtered.length === 0) return;
+    shownLessons += filtered.length;
+
+    const gDone = g.items.filter(it => state.done[it.id]).length;
+    const allDone = gDone === g.items.length;
+    const isOpen = q.length > 0 || openGroups.has(gKey);
+
+    // Lazy render items only when group is open!
+    let bodyHtml = "";
+    if (isOpen) {
+      bodyHtml = filtered.map(it => {
+        const isD = !!state.done[it.id];
+        const tagLabel = it.k === "theory" ? "Теория" : it.k === "dz" ? "ДЗ" : "Прототип";
+        const xpGain = it.k === "theory" ? "+15 XP" : s.part === 2 ? "+12 XP" : "+3 XP";
+        const tcHtml = it.tc ? `<button class="tc-toggle" data-tc="${it.id}">Таймкоды ▾</button>` : "";
+        return `
+          <div class="lesson-row${isD ? ' is-done' : ''}" data-id="${it.id}">
+            <button class="chk" data-chk="${it.id}" aria-label="Отметить">${isD ? '✓' : ''}</button>
+            <div class="lesson-info">
+              <div class="lesson-title-line">
+                <span class="tag ${it.k}">${tagLabel}</span>
+                <span class="lesson-title">${esc(it.t)}</span>
+              </div>
+              <div class="lesson-meta">
+                ${it.d ? `<span>⏱ ${fmtDur(it.d)}</span>` : ""}
+                <span>${xpGain}</span>
+                ${tcHtml}
+              </div>
+              ${it.tc ? `<div class="tc-box" id="tc_${it.id}" style="display:none">${esc(it.tc)}</div>` : ""}
+            </div>
+            <a class="tg-btn" href="https://t.me/c/${s.ch}/${it.m}" target="_blank" rel="noopener" data-open="${it.id}">
+              ▶ Telegram
+            </a>
+          </div>`;
+      }).join("");
+    }
+
+    groupsHtml += `
+      <div class="group-card${isOpen ? ' open' : ''}" data-gkey="${gKey}">
+        <div class="group-head" data-gtoggle="${gKey}">
+          <div class="group-left">
+            <span class="chevron">▶</span>
+            <span class="group-title">${esc(g.title)}</span>
+          </div>
+          <div class="group-right">
+            <span class="group-badge${allDone ? ' all-done' : ''}">${gDone} / ${g.items.length}</span>
+            <button class="bulk-btn" data-bulk="${gIdx}" title="Отметить или снять все уроки в подтеме">
+              ${allDone ? "Снять все" : "✓ Все"}
+            </button>
+          </div>
+        </div>
+        <div class="group-body">${bodyHtml}</div>
+      </div>`;
+  });
+
+  if (!groupsHtml) {
+    groupsHtml = `<div class="card" style="text-align:center;color:var(--muted);padding:34px">По выбранному фильтру уроков нет.</div>`;
+  }
+
+  document.getElementById("courseContent").innerHTML = `
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-title"><span class="hero-num">${esc(s.num)}</span> ${esc(s.name)}</div>
+          <div class="hero-desc">${esc(s.desc)}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:20px;font-weight:800;color:${pct===100?'var(--green)':'var(--accent)'}">${pct}%</div>
+          <div style="font-size:11.5px;color:var(--muted)">${dn} из ${tot}</div>
+        </div>
+      </div>
+      <div class="pbar" style="margin-top:12px"><div class="pbar-fill${pct===100?' green':''}" style="width:${pct}%"></div></div>
+      <div class="hero-stats">
+        <span>Подтем: <b>${s.groups.length}</b></span>
+        <span>Просмотрено: <b>${(dnDur/3600).toFixed(1)} ч</b> из <b>${(totDur/3600).toFixed(1)} ч</b></span>
+        <span>PDF-материалов: <b>${s.pdfs.length}</b></span>
+        <a href="https://t.me/c/${s.ch}/${s.groups[0]?.items[0]?.m || 1}" target="_blank" style="color:#5CC8FF;font-weight:600;margin-left:auto">Открыть канал в Telegram ↗</a>
+      </div>
+      ${resHtml}
+    </div>
+
+    <div class="toolbar">
+      <input type="text" class="search-box" id="lessonSearch" value="${esc(searchQuery)}" placeholder="Поиск по названию видео или подтеме (${shownLessons} уроков)...">
+      <div class="chips">
+        ${filters.map(([k, lbl]) => `<button class="chip${currentFilter===k?' active':''}" data-flt="${k}">${lbl}</button>`).join("")}
+      </div>
+    </div>
+
+    <div id="groupsContainer">${groupsHtml}</div>
+  `;
+
+  // Bind events
+  const sInput = document.getElementById("lessonSearch");
+  sInput.oninput = (e) => {
+    searchQuery = e.target.value;
+    const pos = e.target.selectionStart;
+    renderCourseSection();
+    const ni = document.getElementById("lessonSearch");
+    ni.focus();
+    ni.setSelectionRange(pos, pos);
+  };
+
+  document.querySelectorAll("[data-flt]").forEach(b => {
+    b.onclick = () => {
+      currentFilter = b.dataset.flt;
+      renderCourseSection();
+    };
+  });
+
+  document.querySelectorAll("[data-gtoggle]").forEach(h => {
+    h.onclick = (e) => {
+      if (e.target.closest("[data-bulk]")) return;
+      const gk = h.dataset.gtoggle;
+      if (openGroups.has(gk)) openGroups.delete(gk);
+      else openGroups.add(gk);
+      renderCourseSection();
+    };
+  });
+
+  document.querySelectorAll("[data-bulk]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const gIdx = Number(b.dataset.bulk);
+      const grp = s.groups[gIdx];
+      const allDone = grp.items.every(it => state.done[it.id]);
+      for (const it of grp.items) {
+        if (allDone) delete state.done[it.id];
+        else state.done[it.id] = 1;
+      }
+      state.lastSec = s.id;
+      scheduleCloudSave();
+      renderSidebar();
+      renderCourseSection();
+      showToast(allDone ? `Снято: ${grp.title}` : `✓ Отмечена подтема: ${grp.title}`);
+    };
+  });
+
+  document.querySelectorAll("[data-chk]").forEach(b => {
+    b.onclick = () => {
+      const id = b.dataset.chk;
+      if (state.done[id]) delete state.done[id];
+      else {
+        state.done[id] = 1;
+        state.lastSec = s.id;
+        state.lastItem = id;
+      }
+      scheduleCloudSave();
+      renderSidebar();
+      renderCourseSection();
+    };
+  });
+
+  document.querySelectorAll("[data-open]").forEach(a => {
+    a.onclick = () => {
+      state.lastSec = s.id;
+      state.lastItem = a.dataset.open;
+      saveLocal();
+    };
+  });
+
+  document.querySelectorAll("[data-tc]").forEach(b => {
+    b.onclick = () => {
+      const box = document.getElementById("tc_" + b.dataset.tc);
+      if (box) box.style.display = box.style.display === "none" ? "block" : "none";
+    };
+  });
+
+  document.querySelectorAll("[data-yt]").forEach(b => {
+    b.onclick = () => openYtModal(b.dataset.yt, b.dataset.yttitle);
+  });
+}
+
+function openYtModal(url, title) {
+  let vid = "";
+  const m = url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{11})/);
+  if (m) vid = m[1];
+  document.getElementById("ytModalTitle").textContent = title || "YouTube";
+  document.getElementById("ytModalExt").href = url;
+  document.getElementById("ytIframe").src = vid ? `https://www.youtube.com/embed/${vid}?autoplay=1` : url;
+  document.getElementById("ytModal").classList.add("open");
+}
+function closeYtModal() {
+  document.getElementById("ytModal").classList.remove("open");
+  document.getElementById("ytIframe").src = "";
+}
+document.getElementById("ytModalClose").onclick = closeYtModal;
+document.getElementById("ytModal").onclick = (e) => { if (e.target.id === "ytModal") closeYtModal(); };
+
+// Continue button
+document.getElementById("continueBtn").onclick = () => {
+  if (!COURSE) return;
+  currentSecId = state.lastSec || "t1";
+  currentFilter = "todo";
+  searchQuery = "";
+  openDefaultGroupForSection(currentSecId);
+  switchView("course");
+  renderSidebar();
+  renderCourseSection();
+  closeMobileMenu();
+};
+
+// ================= TRAINER (PROCEDURAL FIPI GENERATOR №1-12) =================
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const fmtNum = n => Number(Number(n).toFixed(4)).toString().replace(".", ",");
+
+const TRAINER_TASKS = [
+  {
+    num: 1, name: "Планиметрия",
+    gen() {
+      const type = rnd(1, 3);
+      if (type === 1) {
+        const a = rnd(4, 14) * 2, b = rnd(5, 16) * 2, h = rnd(3, 12);
+        const area = ((a + b) / 2) * h;
+        return {
+          text: `Основания трапеции равны ${a} и ${b}, а её высота равна ${h}. Найдите площадь трапеции.`,
+          ans: area,
+          sol: `Площадь трапеции S = (a + b) / 2 · h = (${a} + ${b}) / 2 · ${h} = ${(a+b)/2} · ${h} = ${area}.`
+        };
+      } else if (type === 2) {
+        const angle = rnd(18, 72) * 2;
+        return {
+          text: `Центральный угол AOB опирается на дугу AB окружности и равен ${angle}°. Найдите величину вписанного угла ACB, опирающегося на ту же дугу AB. Ответ дайте в градусах.`,
+          ans: angle / 2,
+          sol: `Вписанный угол равен половине центрального угла, опирающегося на ту же дугу: ∠ACB = ${angle}° / 2 = ${angle/2}°.`
+        };
+      } else {
+        const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]];
+        const [a,b,c] = pick(triples);
+        const area = (a * b) / 2;
+        return {
+          text: `В прямоугольном треугольнике гипотенуза равна ${c}, а один из катетов равен ${a}. Найдите площадь этого треугольника.`,
+          ans: area,
+          sol: `По теореме Пифагора второй катет b = √(${c}² − ${a}²) = √(${c*c - a*a}) = ${b}. Площадь S = (a · b) / 2 = (${a} · ${b}) / 2 = ${area}.`
+        };
+      }
+    }
+  },
+  {
+    num: 2, name: "Векторы",
+    gen() {
+      const type = rnd(1, 2);
+      if (type === 1) {
+        const x1 = rnd(-6, 8), y1 = rnd(-6, 8), x2 = rnd(-6, 8), y2 = rnd(-6, 8);
+        const dot = x1*x2 + y1*y2;
+        return {
+          text: `Даны векторы a(${x1}; ${y1}) и b(${x2}; ${y2}). Найдите скалярное произведение a · b.`,
+          ans: dot,
+          sol: `Скалярное произведение равно сумме произведений соответствующих координат: a · b = (${x1})·(${x2}) + (${y1})·(${y2}) = ${x1*x2} + (${y1*y2}) = ${dot}.`
+        };
+      } else {
+        const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
+        const [dx, dy, len] = pick(triples);
+        const x1 = rnd(-4, 5), y1 = rnd(-4, 5);
+        const x2 = x1 + dx, y2 = y1 + dy;
+        return {
+          text: `Найдите длину вектора AB, если координаты его начала A(${x1}; ${y1}), а конца B(${x2}; ${y2}).`,
+          ans: len,
+          sol: `Координаты вектора AB = (${x2} − (${x1}); ${y2} − (${y1})) = (${dx}; ${dy}). Длина |AB| = √(${dx}² + ${dy}²) = √${dx*dx+dy*dy} = ${len}.`
+        };
+      }
+    }
+  },
+  {
+    num: 3, name: "Стереометрия",
+    gen() {
+      const type = rnd(1, 3);
+      if (type === 1) {
+        const k = rnd(2, 5);
+        const v1 = rnd(4, 15);
+        return {
+          text: `Объём куба равен ${v1}. Найдите объём другого куба, ребро которого в ${k} раза больше.`,
+          ans: v1 * k * k * k,
+          sol: `При увеличении всех линейных размеров в k = ${k} раз объём увеличивается в k³ = ${k**3} раз: V = ${v1} · ${k**3} = ${v1*k**3}.`
+        };
+      } else if (type === 2) {
+        const s = rnd(5, 18) * 3, h = rnd(4, 14);
+        const v = (s * h) / 3;
+        return {
+          text: `Основанием пирамиды является многоугольник площадью ${s}, а высота пирамиды равна ${h}. Найдите объём пирамиды.`,
+          ans: v,
+          sol: `V = (1/3) · S_осн · h = (1/3) · ${s} · ${h} = ${s/3} · ${h} = ${v}.`
+        };
+      } else {
+        const vCyl = rnd(6, 25) * 3;
+        return {
+          text: `Цилиндр и конус имеют общие основание и высоту. Объём цилиндра равен ${vCyl}. Найдите объём конуса.`,
+          ans: vCyl / 3,
+          sol: `Объём конуса в 3 раза меньше объёма цилиндра с тем же основанием и высотой: V_кон = ${vCyl} / 3 = ${vCyl/3}.`
+        };
+      }
+    }
+  },
+  {
+    num: 4, name: "Вероятность (база)",
+    gen() {
+      const denoms = [20, 25, 40, 50, 100];
+      const n = pick(denoms);
+      const bad = rnd(1, Math.floor(n * 0.4));
+      const good = n - bad;
+      const p = Number((good / n).toFixed(4));
+      return {
+        text: `В сборнике билетов по математике всего ${n} билетов, в ${bad} из них встречается вопрос по логарифмам. Найдите вероятность того, что в случайно выбранном билете школьнику НЕ достанется вопрос по логарифмам.`,
+        ans: p,
+        sol: `Билетов без логарифмов: ${n} − ${bad} = ${good}. Вероятность P = ${good} / ${n} = ${fmtNum(p)}.`
+      };
+    }
+  },
+  {
+    num: 5, name: "Сложная вероятность",
+    gen() {
+      const type = rnd(1, 2);
+      if (type === 1) {
+        const p1 = rnd(2, 8) / 10;
+        const p2 = rnd(2, 8) / 10;
+        const ans = Number((1 - (1 - p1) * (1 - p2)).toFixed(4));
+        return {
+          text: `Два автомата продают кофе. Вероятность того, что к вечеру кофе закончится в первом автомате, равна ${fmtNum(1-p1)}, во втором — ${fmtNum(1-p2)}. События независимы. Найдите вероятность того, что к вечеру кофе останется хотя бы в одном автомате.`,
+          ans: ans,
+          sol: `Вероятность, что кофе закончится в обоих автоматах: ${fmtNum(1-p1)} · ${fmtNum(1-p2)} = ${fmtNum((1-p1)*(1-p2))}. Противоположное событие (останется хотя бы в одном): 1 − ${fmtNum((1-p1)*(1-p2))} = ${fmtNum(ans)}.`
+        };
+      } else {
+        const p = pick([0.6, 0.7, 0.8, 0.9]);
+        const q = Number((1 - p).toFixed(2));
+        const ans = Number((p * q).toFixed(4));
+        return {
+          text: `Стрелок попадает в мишень с вероятностью ${fmtNum(p)} при каждом выстреле. Найдите вероятность того, что при двух выстрелах он попадёт в первый раз и промахнётся во второй.`,
+          ans: ans,
+          sol: `Вероятность промаха q = 1 − ${fmtNum(p)} = ${fmtNum(q)}. Для независимых выстрелов P = ${fmtNum(p)} · ${fmtNum(q)} = ${fmtNum(ans)}.`
+        };
+      }
+    }
+  },
+  {
+    num: 6, name: "Уравнения",
+    gen() {
+      const type = rnd(1, 3);
+      if (type === 1) {
+        const base = pick([2, 3, 5]);
+        const k = rnd(2, 4);
+        const shift = rnd(1, 9);
+        const x = k + shift;
+        return {
+          text: `Найдите корень уравнения ${base}^(x − ${shift}) = ${base**k}.`,
+          ans: x,
+          sol: `Представим правую часть как степень с основанием ${base}: ${base**k} = ${base}^${k}. Тогда x − ${shift} = ${k} ⇒ x = ${x}.`
+        };
+      } else if (type === 2) {
+        const base = pick([2, 3, 4, 5]);
+        const k = rnd(1, 3);
+        const a = rnd(2, 9);
+        const x = base**k - a;
+        return {
+          text: `Найдите корень уравнения log_${base}(x + ${a}) = ${k}.`,
+          ans: x,
+          sol: `По определению логарифма x + ${a} = ${base}^${k} = ${base**k}, откуда x = ${base**k} − ${a} = ${x}.`
+        };
+      } else {
+        const r = rnd(3, 11);
+        const c = rnd(2, 15);
+        const x = r*r - c;
+        return {
+          text: `Найдите корень уравнения √(x + ${c}) = ${r}.`,
+          ans: x,
+          sol: `Возведём обе части в квадрат: x + ${c} = ${r*r} ⇒ x = ${r*r} − ${c} = ${x}.`
+        };
+      }
+    }
+  },
+  {
+    num: 7, name: "Выражения",
+    gen() {
+      const type = rnd(1, 3);
+      if (type === 1) {
+        const a = pick([2, 3, 5, 7]);
+        const p1 = rnd(4, 9), p2 = rnd(3, 7), p3 = p1 + p2 - rnd(1, 3);
+        const diff = p1 + p2 - p3;
+        return {
+          text: `Найдите значение выражения (${a}^${p1} · ${a}^${p2}) / ${a}^${p3}.`,
+          ans: a**diff,
+          sol: `По свойствам степеней: ${a}^(${p1} + ${p2} − ${p3}) = ${a}^${diff} = ${a**diff}.`
+        };
+      } else if (type === 2) {
+        const b = pick([2, 3, 4, 5]);
+        const k1 = rnd(1, 3), k2 = rnd(1, 2);
+        const x = b**k1, y = b**k2;
+        return {
+          text: `Найдите значение выражения log_${b}(${x}) + log_${b}(${y}).`,
+          ans: k1 + k2,
+          sol: `log_${b}(${x}) = ${k1}, log_${b}(${y}) = ${k2}. Сумма равна ${k1} + ${k2} = ${k1+k2}.`
+        };
+      } else {
+        const k = rnd(2, 9);
+        const ang = pick([15, 22.5, 75]);
+        const dbl = ang * 2;
+        if (dbl === 30) {
+          return {
+            text: `Найдите значение выражения ${k * 4} · sin(15°) · cos(15°).`,
+            ans: k,
+            sol: `По формуле синуса двойного угла 2·sin(15°)·cos(15°) = sin(30°) = 0,5. Тогда ${k*4}·sin(15°)·cos(15°) = ${k*2}·sin(30°) = ${k*2}·0,5 = ${k}.`
+          };
+        } else {
+          const val = pick([3, 4, 5, 6, 8]);
+          return {
+            text: `Найдите значение выражения ${val} · (sin²(37°) + cos²(37°)).`,
+            ans: val,
+            sol: `По основному тригонометрическому тождеству sin²α + cos²α = 1. Значит выражение равно ${val} · 1 = ${val}.`
+          };
+        }
+      }
+    }
+  },
+  {
+    num: 8, name: "Производная",
+    gen() {
+      const type = rnd(1, 2);
+      if (type === 1) {
+        const a = rnd(1, 5), b = rnd(-8, 8), x0 = rnd(1, 4);
+        const k = 2 * a * x0 + b;
+        return {
+          text: `Прямая y = kx + c является касательной к графику функции f(x) = ${a}x² ${b>=0?'+ '+b:'− '+Math.abs(b)}x + 7 в точке с абсциссой x₀ = ${x0}. Найдите угловой коэффициент k этой касательной.`,
+          ans: k,
+          sol: `По геометрическому смыслу производной k = f'(x₀). Находим f'(x) = ${2*a}x ${b>=0?'+ '+b:'− '+Math.abs(b)}. Подставляем x₀ = ${x0}: k = ${2*a}·${x0} ${b>=0?'+ '+b:'− '+Math.abs(b)} = ${k}.`
+        };
+      } else {
+        const a = rnd(1, 4), b = rnd(2, 10), t0 = rnd(1, 5);
+        const v = 2 * a * t0 + b;
+        return {
+          text: `Материальная точка движется прямолинейно по закону x(t) = ${a}t² + ${b}t + 5 (x — в метрах, t — в секундах). Найдите её скорость в момент времени t = ${t0} с.`,
+          ans: v,
+          sol: `Скорость — это производная координаты по времени: v(t) = x'(t) = ${2*a}t + ${b}. При t = ${t0}: v(${t0}) = ${2*a}·${t0} + ${b} = ${v} м/с.`
+        };
+      }
+    }
+  },
+  {
+    num: 9, name: "Прикладные задачи",
+    gen() {
+      const a = pick([2, 4, 5, 8]);
+      const t = rnd(3, 12);
+      const s = (a * t * t) / 2;
+      return {
+        text: `Автомобиль, трогаясь с места, движется с постоянным ускорением a = ${a} м/с². Пройденный путь вычисляется по формуле S = at² / 2. Определите, через сколько секунд автомобиль пройдёт путь S = ${s} м.`,
+        ans: t,
+        sol: `Подставим данные: ${s} = (${a} · t²) / 2 ⇒ t² = ${(2*s)/a} ⇒ t = ${t} с (t > 0).`
+      };
+    }
+  },
+  {
+    num: 10, name: "Текстовые задачи",
+    gen() {
+      const type = rnd(1, 2);
+      if (type === 1) {
+        const v1 = rnd(4, 9) * 10, v2 = rnd(5, 10) * 10;
+        const t = rnd(2, 5);
+        const dist = (v1 + v2) * t;
+        return {
+          text: `Из двух городов навстречу друг другу одновременно выехали два автомобиля со скоростями ${v1} км/ч и ${v2} км/ч. Расстояние между городами равно ${dist} км. Через сколько часов они встретятся?`,
+          ans: t,
+          sol: `Скорость сближения v = ${v1} + ${v2} = ${v1+v2} км/ч. Время до встречи t = ${dist} / ${v1+v2} = ${t} ч.`
+        };
+      } else {
+        const m1 = pick([2, 4, 5, 6, 8]);
+        const m2 = pick([2, 4, 5, 6, 8]);
+        const c1 = pick([10, 20, 30]);
+        const c2 = pick([40, 50, 60]);
+        // ensure clean decimal
+        const totalM = m1 + m2;
+        const mix = (m1 * c1 + m2 * c2) / totalM;
+        if (!Number.isInteger(mix * 10)) {
+          const mm = 4;
+          const res = (c1 + c2) / 2;
+          return {
+            text: `Смешали ${mm} кг ${c1}-процентного раствора кислоты с ${mm} кг ${c2}-процентного раствора той же кислоты. Сколько процентов составляет концентрация получившегося раствора?`,
+            ans: res,
+            sol: `Массы равны, поэтому концентрация равна среднему арифметическому: (${c1} + ${c2}) / 2 = ${res}%.`
+          };
+        }
+        return {
+          text: `Смешали ${m1} кг ${c1}-процентного раствора кислоты с ${m2} кг ${c2}-процентного раствора. Сколько процентов составляет концентрация получившегося раствора?`,
+          ans: mix,
+          sol: `Кислоты в смеси: ${m1}·${c1}% + ${m2}·${c2}% = ${m1*c1 + m2*c2} (%·кг). Делим на общую массу ${totalM} кг: ${m1*c1 + m2*c2} / ${totalM} = ${fmtNum(mix)}%.`
+        };
+      }
+    }
+  },
+  {
+    num: 11, name: "Графики функций",
+    gen() {
+      const k = pick([-3, -2, -1, 1, 2, 3, 4]);
+      const b = rnd(-7, 7);
+      const x1 = rnd(-3, 2), x2 = x1 + rnd(2, 4);
+      const y1 = k * x1 + b, y2 = k * x2 + b;
+      const xq = rnd(5, 10);
+      const yq = k * xq + b;
+      return {
+        text: `График линейной функции f(x) = kx + b проходит через точки A(${x1}; ${y1}) и B(${x2}; ${y2}). Найдите значение f(${xq}).`,
+        ans: yq,
+        sol: `Угловой коэффициент k = (${y2} − (${y1})) / (${x2} − (${x1})) = ${y2-y1} / ${x2-x1} = ${k}. Из y₁ = kx₁ + b находим b = ${y1} − (${k})·(${x1}) = ${b}. Тогда f(${xq}) = ${k}·${xq} ${b>=0?'+ '+b:'− '+Math.abs(b)} = ${yq}.`
+      };
+    }
+  },
+  {
+    num: 12, name: "Точки экстремума",
+    gen() {
+      const type = rnd(1, 2);
+      if (type === 1) {
+        const x0 = rnd(-6, 8);
+        const a = rnd(1, 4);
+        const b = -2 * a * x0;
+        const c = rnd(1, 15);
+        return {
+          text: `Найдите точку минимума функции y = ${a}x² ${b>=0?'+ '+b:'− '+Math.abs(b)}x + ${c}.`,
+          ans: x0,
+          sol: `Находим производную: y' = ${2*a}x ${b>=0?'+ '+b:'− '+Math.abs(b)} = 0 ⇒ x = ${-b} / ${2*a} = ${x0}. Так как ветви параболы направлены вверх (a = ${a} > 0), x = ${x0} — точка минимума.`
+        };
+      } else {
+        const x0 = rnd(2, 12);
+        return {
+          text: `Найдите точку максимума функции y = ln(x + ${15 - x0}) − x + 7.`,
+          ans: x0 - 14,
+          sol: `y' = 1 / (x + ${15-x0}) − 1 = 0 ⇒ x + ${15-x0} = 1 ⇒ x = ${x0 - 14}. При переходе через эту точку производная меняет знак с «+» на «−», значит это точка максимума.`
+        };
+      }
+    }
+  }
+];
+
+let trActiveNum = 1;
+let trMistakesMode = false;
+let trCurrentProb = null;
+let trSolvedCurrent = false;
+
+function renderTrainerGrid() {
+  document.getElementById("trainerGrid").innerHTML = TRAINER_TASKS.map(t => `
+    <button class="task-pill${!trMistakesMode && trActiveNum === t.num ? ' active' : ''}" data-tr="${t.num}">
+      <div class="task-pill-num">Задание №${t.num}</div>
+      <div class="task-pill-name">${t.name}</div>
+    </button>
+  `).join("");
+  document.querySelectorAll("[data-tr]").forEach(b => {
+    b.onclick = () => {
+      trMistakesMode = false;
+      trActiveNum = Number(b.dataset.tr);
+      document.getElementById("mistakesModeBtn").classList.remove("active");
+      renderTrainerGrid();
+      nextTrainerProblem();
+    };
+  });
+}
+
+function nextTrainerProblem() {
+  trSolvedCurrent = false;
+  document.getElementById("trFeedback").innerHTML = "";
+  const sol = document.getElementById("trSolution");
+  sol.style.display = "none";
+  sol.innerHTML = "";
+  const inp = document.getElementById("trAnsInput");
+  inp.value = "";
+
+  if (trMistakesMode) {
+    if (!state.mistakes || state.mistakes.length === 0) {
+      trCurrentProb = null;
+      document.getElementById("trTaskNum").textContent = "Ошибки";
+      document.getElementById("trTaskTitle").textContent = "Очередь пуста!";
+      document.getElementById("trProblemText").textContent = "🎉 Все ошибки разобраны! Переключайся на любое задание №1–12.";
+      return;
+    }
+    const m = state.mistakes[0];
+    trCurrentProb = { ...m, fromMistakes: true };
+    document.getElementById("trTaskNum").textContent = "⚠️ №" + m.taskNum;
+    document.getElementById("trTaskTitle").textContent = "Работа над ошибками";
+    document.getElementById("trProblemText").textContent = m.text;
+    return;
+  }
+
+  const def = TRAINER_TASKS.find(t => t.num === trActiveNum);
+  const p = def.gen();
+  trCurrentProb = { taskNum: def.num, ...p, fromMistakes: false };
+  document.getElementById("trTaskNum").textContent = "№" + def.num;
+  document.getElementById("trTaskTitle").textContent = def.name;
+  document.getElementById("trProblemText").textContent = p.text;
+}
+
+function checkTrainerAnswer() {
+  if (!trCurrentProb) return;
+  const raw = document.getElementById("trAnsInput").value.trim().replace(",", ".");
+  if (!raw) return;
+  const val = parseFloat(raw);
+  const fb = document.getElementById("trFeedback");
+  if (!isNaN(val) && Math.abs(val - trCurrentProb.ans) < 1e-4) {
+    fb.innerHTML = `<div class="feedback ok">✅ Верно! Ответ: <b>${fmtNum(trCurrentProb.ans)}</b> (+10 XP)</div>`;
+    if (!trSolvedCurrent) {
+      trSolvedCurrent = true;
+      state.solved = (state.solved || 0) + 1;
+      if (trCurrentProb.fromMistakes) {
+        state.mistakes.shift();
+      }
+      scheduleCloudSave();
+    }
+  } else {
+    fb.innerHTML = `<div class="feedback err">❌ Неверно. Попробуй ещё раз или посмотри решение. Задача добавлена в «Ошибки».</div>`;
+    if (!trCurrentProb.fromMistakes && !state.mistakes.some(x => x.text === trCurrentProb.text)) {
+      state.mistakes.push({
+        taskNum: trCurrentProb.taskNum,
+        text: trCurrentProb.text,
+        ans: trCurrentProb.ans,
+        sol: trCurrentProb.sol
+      });
+      scheduleCloudSave();
+    }
+  }
+}
+
+document.getElementById("trCheckBtn").onclick = checkTrainerAnswer;
+document.getElementById("trAnsInput").onkeydown = e => { if (e.key === "Enter") checkTrainerAnswer(); };
+document.getElementById("trNextBtn").onclick = nextTrainerProblem;
+document.getElementById("trSolBtn").onclick = () => {
+  if (!trCurrentProb) return;
+  const sol = document.getElementById("trSolution");
+  sol.innerHTML = `<div class="sol-box"><b>Ответ:</b> ${fmtNum(trCurrentProb.ans)}<br><br>${esc(trCurrentProb.sol)}</div>`;
+  sol.style.display = "block";
+};
+document.getElementById("mistakesModeBtn").onclick = () => {
+  trMistakesMode = !trMistakesMode;
+  document.getElementById("mistakesModeBtn").classList.toggle("active", trMistakesMode);
+  renderTrainerGrid();
+  nextTrainerProblem();
+};
+
+// ================= CHEATSHEET =================
+const CHEATS = [
+  {
+    title: "📐 Планиметрия (№1 и №17)",
+    items: [
+      "<b>Площадь треугольника:</b> S = ½ah = ½ab·sinγ = √(p(p−a)(p−b)(p−c)) = pr = abc/(4R)",
+      "<b>Теорема синусов:</b> a / sinA = b / sinB = c / sinC = 2R",
+      "<b>Теорема косинусов:</b> c² = a² + b² − 2ab·cosγ",
+      "<b>Трапеция:</b> S = (a + b)/2 · h, средняя линия m = (a + b)/2",
+      "<b>Окружность:</b> вписанный угол = ½ дуги; касательная ⊥ радиусу; отрезки касательных из одной точки равны",
+      "<b>Теорема Менелая / Чевы (№17):</b> (AM/MB)·(BK/KC)·(CL/LA) = 1"
+    ]
+  },
+  {
+    title: "↗️ Векторы (№2)",
+    items: [
+      "<b>Координаты вектора AB:</b> (x₂ − x₁; y₂ − y₁)",
+      "<b>Длина вектора a(x; y):</b> |a| = √(x² + y²)",
+      "<b>Скалярное произведение:</b> a·b = x₁x₂ + y₁y₂ = |a|·|b|·cosφ",
+      "<b>Условие перпендикулярности:</b> a ⊥ b ⇔ x₁x₂ + y₁y₂ = 0"
+    ]
+  },
+  {
+    title: "🧊 Стереометрия (№3 и №14)",
+    items: [
+      "<b>Призма / Цилиндр:</b> V = S_осн · h; S_бок(цил) = 2πRh",
+      "<b>Пирамида / Конус:</b> V = ⅓ · S_осн · h; S_бок(кон) = πRl",
+      "<b>Шар и сфера:</b> V = (4/3)πR³; S_сф = 4πR²",
+      "<b>Подобие тел (коэфф. k):</b> S₂/S₁ = k², V₂/V₁ = k³",
+      "<b>Метод координат (№14):</b> cos∠(n₁, n₂) = |n₁·n₂| / (|n₁|·|n₂|); d(M, α) = |Ax₀+By₀+Cz₀+D| / √(A²+B²+C²)"
+    ]
+  },
+  {
+    title: "🌀 Тригонометрия (№7 и №13)",
+    items: [
+      "<b>Основное тождество:</b> sin²α + cos²α = 1; 1 + tg²α = 1/cos²α",
+      "<b>Двойной угол:</b> sin2α = 2sinα·cosα; cos2α = cos²α − sin²α = 2cos²α − 1 = 1 − 2sin²α",
+      "<b>Формулы сложения:</b> sin(α±β) = sinα·cosβ ± cosα·sinβ; cos(α±β) = cosα·cosβ ∓ sinα·sinβ",
+      "<b>Корни уравнений:</b> cos x = a ⇒ x = ±arccos(a) + 2πk; sin x = a ⇒ x = (−1)ⁿarcsin(a) + πn; tg x = a ⇒ x = arctg(a) + πk",
+      `<table class="trig-table"><tr><th>α</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th></tr><tr><td>sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr><tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr><tr><td>tg</td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>—</td></tr></table>`
+    ]
+  },
+  {
+    title: "⚡ Степени и Логарифмы (№6, №7, №15)",
+    items: [
+      "<b>Определение:</b> log_a(b) = c ⇔ a^c = b (a > 0, a ≠ 1, b > 0)",
+      "<b>Сумма / Разность:</b> log_a(xy) = log_a(x) + log_a(y); log_a(x/y) = log_a(x) − log_a(y)",
+      "<b>Степени:</b> log_(a^k)(b^m) = (m/k) · log_a(b)",
+      "<b>Переход к новому основанию:</b> log_a(b) = log_c(b) / log_c(a) = 1 / log_b(a)"
+    ]
+  },
+  {
+    title: "📈 Производная и Графики (№8 и №12)",
+    items: [
+      "<b>Таблица:</b> (xⁿ)' = n·xⁿ⁻¹; (eˣ)' = eˣ; (aˣ)' = aˣ·ln a; (ln x)' = 1/x",
+      "<b>Тригонометрия:</b> (sin x)' = cos x; (cos x)' = −sin x; (tg x)' = 1/cos²x",
+      "<b>Правила:</b> (uv)' = u'v + uv'; (u/v)' = (u'v − uv')/v²; (f(g(x)))' = f'(g(x))·g'(x)",
+      "<b>Касательная:</b> y = f(x₀) + f'(x₀)(x − x₀); угловой коэфф. k = tgα = f'(x₀)"
+    ]
+  },
+  {
+    title: "⚖️ Метод рационализации (№15)",
+    items: [
+      "<b>Логарифм − Логарифм:</b> log_a(f) − log_a(g) ⇔ (a − 1)(f − g) на ОДЗ",
+      "<b>Логарифм с 0:</b> log_a(f) ⇔ (a − 1)(f − 1) на ОДЗ",
+      "<b>Показательные:</b> a^f − a^g ⇔ (a − 1)(f − g) при a > 0",
+      "<b>Модули и корни:</b> |f| − |g| ⇔ (f − g)(f + g); √f − √g ⇔ f − g (при f ≥ 0, g ≥ 0)"
+    ]
+  },
+  {
+    title: "💰 Экономическая задача (№16)",
+    items: [
+      "<b>Множитель роста:</b> k = 1 + r/100 (процентная ставка r%)",
+      "<b>Аннуитет (равные платежи X):</b> ((Sk − X)k − X)... = 0",
+      "<b>Дифференцированный кредит (n лет):</b> долг падает на S/n каждый период; сумма процентов = (r/100)·S·(n+1)/2",
+      "<b>Оптимизация:</b> выражаем целевую функцию через одну переменную и ищем max/min через производную или вершину параболы"
+    ]
+  },
+  {
+    title: "🎯 Параметры (№18) и Теория чисел (№19)",
+    items: [
+      "<b>№18 Графика (xOy / xOa):</b> окружность (x−x₀)²+(y−y₀)² = R²; галка y = |x−a|; пучок прямых y = k(x−x₀)+y₀",
+      "<b>№18 Чётность:</b> если при замене x → −x уравнение не меняется, единственное решение ищем при x = 0 (обязательна проверка достаточности!)",
+      "<b>№19 Признаки делимости:</b> на 3 и 9 (сумма цифр), на 4 (2 последние цифры), на 11 (знакочередующаяся сумма цифр)",
+      "<b>№19 Пункт (в):</b> всегда связка «Оценка (неравенство) + Конкретный пример»"
+    ]
+  }
+];
+
+function renderCheats(q = "") {
+  const low = q.trim().toLowerCase();
+  const filtered = CHEATS.filter(c =>
+    !low || c.title.toLowerCase().includes(low) || c.items.some(i => i.toLowerCase().includes(low))
+  );
+  document.getElementById("cheatGrid").innerHTML = filtered.map(c => `
+    <div class="cheat-card">
+      <h3>${c.title}</h3>
+      <ul class="formula-list">${c.items.map(i => `<li>${i}</li>`).join("")}</ul>
+    </div>
+  `).join("") || `<div class="card" style="color:var(--muted)">Ничего не найдено.</div>`;
+}
+document.getElementById("cheatSearch").oninput = e => renderCheats(e.target.value);
+
+// ================= RANK & SYNC VIEW =================
+function renderRankStats() {
+  document.getElementById("profileNameInput").value = state.name || "";
+  document.getElementById("profileIdInput").value = state.uid || "";
+  const xp = calcXP();
+  const doneCnt = Object.keys(state.done || {}).length;
+  let hrs = 0;
+  for (const id in state.done) if (state.done[id] && ITEM_META[id]) hrs += ITEM_META[id].d || 0;
+
+  document.getElementById("myStatsGrid").innerHTML = `
+    <div class="overall-box" style="margin:0"><div class="overall-title">Звание</div><div style="font-size:15px;font-weight:700;margin-top:4px">${getRank(xp)}</div></div>
+    <div class="overall-box" style="margin:0"><div class="overall-title">Опыт</div><div style="font-size:16px;font-weight:700;color:var(--amber);margin-top:4px">${xp.toLocaleString("ru-RU")} XP</div></div>
+    <div class="overall-box" style="margin:0"><div class="overall-title">Видео пройдено</div><div style="font-size:16px;font-weight:700;color:var(--green);margin-top:4px">${doneCnt} (${(hrs/3600).toFixed(1)} ч)</div></div>
+    <div class="overall-box" style="margin:0"><div class="overall-title">Задач ФИПИ</div><div style="font-size:16px;font-weight:700;color:var(--accent);margin-top:4px">${state.solved || 0} · 🔥 ${state.streak || 1} дн.</div></div>
+  `;
+}
+
+async function loadLeaderboard() {
+  const body = document.getElementById("lbBody");
+  body.innerHTML = `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:18px">Обновление рейтинга...</td></tr>`;
+  try {
+    const res = await fetch(`${FB_URL}/${FB_BRANCH}.json`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const all = await res.json();
+    if (!all) {
+      body.innerHTML = `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:18px">Пока никого нет — ты будешь первым!</td></tr>`;
+      return;
+    }
+    const list = Object.values(all).filter(u => u && u.uid).sort((a, b) => (b.xp || 0) - (a.xp || 0));
+    body.innerHTML = list.map((u, idx) => {
+      const r = idx + 1;
+      const rc = r <= 3 ? ` rank-${r}` : "";
+      const isMe = u.uid === state.uid ? " me" : "";
+      const vCnt = u.doneCount ?? (u.done ? Object.keys(u.done).length : 0);
+      return `
+        <tr class="${isMe}">
+          <td><span class="rank-badge${rc}">${r}</span></td>
+          <td><b>${esc(u.name || "Ученик")}</b>${isMe ? ' <span style="font-size:11px;color:var(--accent)">(ты)</span>' : ''}</td>
+          <td>${getRank(u.xp || 0)}</td>
+          <td style="color:var(--amber);font-weight:700">${(u.xp || 0).toLocaleString("ru-RU")}</td>
+          <td>${vCnt}</td>
+          <td>${u.solved || 0}</td>
+          <td>🔥 ${u.streak || 1}</td>
+        </tr>`;
+    }).join("");
+  } catch (e) {
+    body.innerHTML = `<tr><td colspan="7" style="color:var(--red);text-align:center;padding:18px">Не удалось загрузить рейтинг (проверь интернет)</td></tr>`;
+  }
+}
+
+document.getElementById("saveNameBtn").onclick = () => {
+  const v = document.getElementById("profileNameInput").value.trim();
+  if (!v) return;
+  state.name = v;
+  pushToFirebase().then(() => { renderRankStats(); loadLeaderboard(); });
+  showToast("Имя сохранено: " + v);
+};
+
+document.getElementById("switchIdBtn").onclick = async () => {
+  const id = document.getElementById("profileIdInput").value.trim();
+  if (!id) return;
+  const ok = await pullFromFirebase(id, false);
+  if (ok) {
+    renderSidebar(); renderCourseSection(); renderRankStats(); loadLeaderboard();
+    showToast("✅ Профиль загружен из Firebase!");
+  } else {
+    state.uid = id;
+    await pushToFirebase();
+    renderRankStats(); loadLeaderboard();
+    showToast("Создан новый профиль с ID: " + id);
+  }
+};
+
+document.getElementById("copySyncBtn").onclick = () => {
+  const base = window.location.origin + window.location.pathname;
+  const link = `${base}?sync=${encodeURIComponent(state.uid)}`;
+  navigator.clipboard?.writeText(link).then(() => {
+    showToast("🔗 Ссылка для телефона скопирована!");
+  }).catch(() => {
+    prompt("Скопируй ссылку для телефона:", link);
+  });
+};
+
+document.getElementById("forceSyncBtn").onclick = async () => {
+  await pushToFirebase();
+  await loadLeaderboard();
+  showToast("☁️ Синхронизировано с Firebase!");
+};
+
+document.getElementById("refreshLbBtn").onclick = loadLeaderboard;
+
+document.getElementById("exportJsonBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `ege-math-backup-${todayStr()}.json`;
+  a.click();
+};
+
+document.getElementById("importJsonInput").onchange = ev => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = async () => {
+    try {
+      const imp = JSON.parse(r.result);
+      state = Object.assign(state, imp);
+      await pushToFirebase();
+      renderSidebar(); renderCourseSection(); renderRankStats(); loadLeaderboard();
+      showToast("✅ Бэкап восстановлен!");
+    } catch (e) { showToast("Ошибка файла бэкапа"); }
+  };
+  r.readAsText(f);
+};
+
+// ================= NAVIGATION & MOBILE DRAWER =================
+function switchView(v) {
+  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "rank") { renderRankStats(); loadLeaderboard(); }
+}
+
+document.querySelectorAll(".nav-tab").forEach(b => {
+  b.onclick = () => {
+    switchView(b.dataset.view);
+    closeMobileMenu();
+  };
+});
+
+function closeMobileMenu() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("open");
+}
+document.getElementById("burgerBtn").onclick = () => {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("backdrop").classList.toggle("open");
+};
+document.getElementById("backdrop").onclick = closeMobileMenu;
+
+// ================= INIT =================
+(async function init() {
+  loadLocal();
+  renderCheats();
+  renderTrainerGrid();
+  nextTrainerProblem();
+  await loadCourseData();
+  await checkUrlSync();
+  renderSidebar();
+  renderCourseSection();
+  updateTopStats();
+})();
+</script>
+</body>
+</html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as fp:
+    fp.write(html)
+
+import os
+print("index.html written! Size:", os.path.getsize("index.html"), "bytes")
