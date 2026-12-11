@@ -1,0 +1,24 @@
+import subprocess, re
+
+with open("index.html", "r", encoding="utf-8") as fp:
+    content = fp.read()
+
+m = re.search(r"<script>([\s\S]*?)</script>", content)
+js = m.group(1)
+with open("_check.js", "w", encoding="utf-8") as fp:
+    fp.write(js)
+
+try:
+    res = subprocess.run(["node", "--check", "_check.js"], capture_output=True, text=True)
+    print("Node check returncode:", res.returncode)
+    if res.stderr:
+        print("STDERR:", res.stderr)
+    else:
+        print("JS syntax is 100% VALID!")
+except FileNotFoundError:
+    print("Node not installed; checking balanced braces/parens...")
+    print("Braces:", js.count("{"), js.count("}"), "Parens:", js.count("("), js.count(")"))
+finally:
+    import os
+    if os.path.exists("_check.js"):
+        os.remove("_check.js")
