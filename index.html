@@ -491,42 +491,188 @@ button, input, select { font-family: inherit; color: inherit; }
   font-size: 13.5px; line-height: 1.65; color: var(--text);
 }
 
+/* AUTONOMOUS MATH RENDERER (100% OFFLINE) */
+.m-eq {
+  font-family: 'Cambria Math', 'STIX Two Math', 'Georgia', 'Times New Roman', serif;
+  font-size: 1.08em;
+  color: #F5F7FA;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}
+.m-block {
+  display: block;
+  text-align: center;
+  font-size: 1.28em;
+  padding: 6px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.m-block::-webkit-scrollbar { height: 4px; }
+.m-block::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 4px; }
+.m-op {
+  font-family: 'Cambria Math', 'Georgia', serif;
+  font-style: normal;
+  margin: 0 0.08em;
+}
+.m-txt {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8em;
+  font-style: normal;
+  color: var(--muted);
+}
+.m-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  line-height: 1.12;
+  font-size: 0.9em;
+}
+.m-num {
+  padding: 0 0.28em 0.1em 0.28em;
+  border-bottom: 1.3px solid #E3E3E3;
+  text-align: center;
+  min-width: 1em;
+}
+.m-den {
+  padding: 0.12em 0.28em 0 0.28em;
+  text-align: center;
+  min-width: 1em;
+}
+.m-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 0.1em;
+}
+.m-rad {
+  font-size: 1.18em;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  margin-right: -0.02em;
+  transform: translateY(0.04em);
+}
+.m-rad-body {
+  border-top: 1.3px solid #E3E3E3;
+  padding: 0.08em 0.22em 0 0.14em;
+  display: inline-block;
+  line-height: 1.2;
+}
+.m-vec {
+  position: relative;
+  display: inline-block;
+  padding-top: 0.22em;
+  line-height: 1;
+}
+.m-vec::before {
+  content: '→';
+  position: absolute;
+  top: -0.34em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.66em;
+  font-family: 'Inter', sans-serif;
+  color: #E3E3E3;
+}
+.m-bar { text-decoration: overline; }
+.m-eq sub, .m-eq sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+}
+.m-eq sup { vertical-align: baseline; top: -0.45em; }
+.m-eq sub { vertical-align: baseline; bottom: -0.25em; }
+.m-abs {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.12em;
+  border-left: 1.3px solid #E3E3E3;
+  border-right: 1.3px solid #E3E3E3;
+  margin: 0 0.12em;
+  line-height: 1.15;
+}
+
 /* CHEATSHEET */
+.cheat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
 .cheat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 14px;
+}
+@media (max-width: 520px) {
+  .cheat-grid { grid-template-columns: 1fr; }
 }
 .cheat-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cheat-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 .cheat-card h3 {
-  font-size: 15px; font-weight: 700; color: var(--accent);
-  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 700; color: var(--text);
+  display: flex; align-items: center; gap: 8px;
 }
-.formula-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.formula-list li {
+.cheat-badge {
+  font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 99px;
+  background: var(--accent-bg); color: var(--accent);
+  white-space: nowrap;
+}
+.formula-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.f-item {
   background: var(--bg);
-  border: 1px solid rgba(255,255,255,0.05);
-  border-radius: 9px;
-  padding: 8px 11px;
-  font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 11px;
+  padding: 10px 13px;
+  transition: border-color 0.15s;
 }
-.formula-list b { color: var(--amber); font-weight: 600; }
-.f-math {
-  font-family: 'Cambria Math', 'Times New Roman', serif;
-  font-size: 14.5px; color: #FFFFFF;
+.f-item:hover { border-color: rgba(168,199,250,0.3); }
+.f-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.f-note {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  text-align: center;
 }
 .trig-table {
-  width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px;
+  width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 13px;
 }
 .trig-table th, .trig-table td {
-  border: 1px solid var(--border); padding: 6px; text-align: center;
+  border: 1px solid var(--border); padding: 7px 4px; text-align: center; vertical-align: middle;
 }
-.trig-table th { background: var(--bg); color: var(--accent); }
+.trig-table th { background: rgba(168,199,250,0.08); color: var(--accent); font-weight: 600; }
+.trig-table td:first-child { font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.02); }
 
 /* LEADERBOARD & SYNC */
 .lb-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
@@ -717,8 +863,9 @@ button, input, select { font-family: inherit; color: inherit; }
     <section class="view" id="view-cheats">
       <div class="hero-card">
         <div class="hero-title">📖 Шпаргалка и формулы ЕГЭ Профмат</div>
-        <div class="hero-desc">Ключевые формулы для 1-й и 2-й части: планиметрия, стереометрия, тригонометрия, логарифмы, производная, рационализация и экономика.</div>
-        <input type="text" class="search-box" id="cheatSearch" placeholder="Поиск по формулам (например: синус, логарифм, пирамида, рационализация)..." style="width:100%;margin-top:12px">
+        <div class="hero-desc">Ключевые формулы для 1-й и 2-й части в чистой математической записи (дроби, корни, векторы, степени — работает без интернета).</div>
+        <input type="text" class="search-box" id="cheatSearch" placeholder="Поиск по формулам (например: синус, логарифм, пирамида, рационализация, касательная)..." style="width:100%;margin-top:12px">
+        <div class="cheat-tabs" id="cheatTabs"></div>
       </div>
       <div class="cheat-grid" id="cheatGrid"></div>
     </section>
@@ -761,9 +908,12 @@ button, input, select { font-family: inherit; color: inherit; }
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
           <h3 style="font-size:16px">🏆 Общий рейтинг (Firebase Live)</h3>
-          <button class="btn btn-ghost" id="refreshLbBtn" style="padding:6px 12px;font-size:12px">↻ Обновить</button>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-danger" id="cleanDupsBtn" style="padding:6px 12px;font-size:12px;display:none">🧹 Удалить пустые дубли (0)</button>
+            <button class="btn btn-ghost" id="refreshLbBtn" style="padding:6px 12px;font-size:12px">↻ Обновить</button>
+          </div>
         </div>
         <div style="overflow-x:auto">
           <table class="lb-table">
@@ -842,6 +992,7 @@ let state = {
 };
 
 function loadLocal() {
+  let hasStored = false;
   try {
     const raw = localStorage.getItem(LS_KEY);
     if (raw) {
@@ -849,9 +1000,13 @@ function loadLocal() {
       state = Object.assign(state, parsed);
       if (!state.done) state.done = {};
       if (!state.mistakes) state.mistakes = [];
+      hasStored = true;
     }
   } catch (e) {}
   updateStreak();
+  if (!hasStored) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  }
 }
 
 function updateStreak() {
@@ -995,9 +1150,10 @@ async function checkUrlSync() {
     window.history.replaceState({}, document.title, cleanUrl);
     showToast("✅ Профиль синхронизирован: " + (state.name || state.uid));
   } else {
-    // Normal startup: merge with cloud if exists, else push initial
+    // Normal startup: pull cloud if exists; only push if user actually has progress
     const existed = await pullFromFirebase(state.uid, true);
-    if (!existed) pushToFirebase();
+    const hasProgress = Object.keys(state.done || {}).length > 0 || (state.solved || 0) > 0;
+    if (!existed && hasProgress) pushToFirebase();
   }
 }
 
@@ -1020,6 +1176,71 @@ function fmtDur(sec) {
 function esc(str) {
   return String(str || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+// ================= AUTONOMOUS MATH RENDERER =================
+function renderMathCore(expr) {
+  let s = String(expr || "");
+  const symMap = [
+    [/\\Leftrightarrow/g, " ⇔ "], [/\\Rightarrow/g, " ⇒ "], [/\\rightarrow/g, " → "], [/\\leftrightarrow/g, " ↔ "],
+    [/\\cdot/g, " · "], [/\\times/g, " × "], [/\\pm/g, " ± "], [/\\mp/g, " ∓ "],
+    [/\\le/g, " ≤ "], [/\\ge/g, " ≥ "], [/\\neq/g, " ≠ "], [/\\approx/g, " ≈ "],
+    [/\\perp/g, " ⊥ "], [/\\parallel/g, " ∥ "], [/\\angle/g, "∠"], [/\\infty/g, "∞"], [/\\dots/g, "…"],
+    [/\\Delta/g, "Δ"], [/\\Phi/g, "Φ"], [/\\Omega/g, "Ω"], [/\\sum/g, "∑"],
+    [/\\alpha/g, "α"], [/\\beta/g, "β"], [/\\gamma/g, "γ"], [/\\pi/g, "π"], [/\\omega/g, "ω"],
+    [/\\varphi/g, "φ"], [/\\phi/g, "φ"], [/\\circ/g, "°"],
+    [/\\arcsin/g, '<span class="m-op">arcsin</span>'],
+    [/\\arccos/g, '<span class="m-op">arccos</span>'],
+    [/\\arctg/g, '<span class="m-op">arctg</span>'],
+    [/\\sin/g, '<span class="m-op">sin</span>'],
+    [/\\cos/g, '<span class="m-op">cos</span>'],
+    [/\\ctg/g, '<span class="m-op">ctg</span>'],
+    [/\\tg/g, '<span class="m-op">tg</span>'],
+    [/\\log/g, '<span class="m-op">log</span>'],
+    [/\\ln/g, '<span class="m-op">ln</span>'],
+    [/\\max/g, '<span class="m-op">max</span>'],
+    [/\\min/g, '<span class="m-op">min</span>'],
+    [/\\%/g, "%"],
+    [/\\quad/g, "&nbsp;&nbsp;&nbsp;"], [/\\;/g, "&nbsp;"], [/\\,/g, "&thinsp;"],
+    [/\\left\(/g, "("], [/\\right\)/g, ")"], [/\\big\(/g, "("], [/\\big\)/g, ")"]
+  ];
+  symMap.forEach(([re, rep]) => { s = s.replace(re, rep); });
+
+  s = s.replace(/\\text\{([^{}]*)\}/g, '<span class="m-txt">$1</span>');
+  s = s.replace(/\\overline\{([^{}]*)\}/g, '<span class="m-bar">$1</span>');
+  s = s.replace(/\\vec\{([^{}]*)\}/g, '<span class="m-vec">$1</span>');
+  s = s.replace(/\\abs\{([^{}]*)\}/g, '<span class="m-abs">$1</span>');
+
+  // Nested \frac{a}{b} and \sqrt{a}
+  for (let pass = 0; pass < 4; pass++) {
+    s = s.replace(/\\frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g,
+      '<span class="m-frac"><span class="m-num">$1</span><span class="m-den">$2</span></span>');
+    s = s.replace(/\\sqrt\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/g,
+      '<span class="m-sqrt"><span class="m-rad">√</span><span class="m-rad-body">$1</span></span>');
+  }
+
+  // Superscripts & subscripts
+  s = s.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+  s = s.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
+  s = s.replace(/\^([a-zA-Z0-9°−-])/g, "<sup>$1</sup>");
+  s = s.replace(/_([a-zA-Z0-9а-яА-Я])/g, "<sub>$1</sub>");
+
+  // Clean stray delimiters
+  s = s.replace(/\$/g, "").replace(/\\([a-zA-Z]+)/g, "$1");
+  return s;
+}
+
+function fmtEq(tex, block = false) {
+  return `<span class="m-eq${block ? " m-block" : ""}">${renderMathCore(tex)}</span>`;
+}
+
+function fmtMath(str) {
+  if (str === null || str === undefined) return "";
+  let out = String(str);
+  out = out.replace(/\$\$([\s\S]*?)\$\$/g, (_, eq) => fmtEq(eq, true));
+  out = out.replace(/\$([^$]+?)\$/g, (_, eq) => fmtEq(eq, false));
+  return out;
+}
+
 
 // ================= COURSE LOADING & RENDERING =================
 async function loadCourseData() {
@@ -1403,25 +1624,25 @@ const TRAINER_TASKS = [
         const a = rnd(4, 14) * 2, b = rnd(5, 16) * 2, h = rnd(3, 12);
         const area = ((a + b) / 2) * h;
         return {
-          text: `Основания трапеции равны ${a} и ${b}, а её высота равна ${h}. Найдите площадь трапеции.`,
+          text: `Основания трапеции равны $${a}$ и $${b}$, а её высота равна $${h}$. Найдите площадь трапеции.`,
           ans: area,
-          sol: `Площадь трапеции S = (a + b) / 2 · h = (${a} + ${b}) / 2 · ${h} = ${(a+b)/2} · ${h} = ${area}.`
+          sol: `Площадь трапеции: $S = \\frac{a + b}{2} \\cdot h = \\frac{${a} + ${b}}{2} \\cdot ${h} = ${(a+b)/2} \\cdot ${h} = ${area}$.`
         };
       } else if (type === 2) {
         const angle = rnd(18, 72) * 2;
         return {
-          text: `Центральный угол AOB опирается на дугу AB окружности и равен ${angle}°. Найдите величину вписанного угла ACB, опирающегося на ту же дугу AB. Ответ дайте в градусах.`,
+          text: `Центральный угол $AOB$ опирается на дугу $AB$ окружности и равен $${angle}^\\circ$. Найдите величину вписанного угла $ACB$, опирающегося на ту же дугу $AB$. Ответ дайте в градусах.`,
           ans: angle / 2,
-          sol: `Вписанный угол равен половине центрального угла, опирающегося на ту же дугу: ∠ACB = ${angle}° / 2 = ${angle/2}°.`
+          sol: `Вписанный угол равен половине центрального угла, опирающегося на ту же дугу: $\\angle ACB = \\frac{${angle}^\\circ}{2} = ${angle/2}^\\circ$.`
         };
       } else {
         const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]];
         const [a,b,c] = pick(triples);
         const area = (a * b) / 2;
         return {
-          text: `В прямоугольном треугольнике гипотенуза равна ${c}, а один из катетов равен ${a}. Найдите площадь этого треугольника.`,
+          text: `В прямоугольном треугольнике гипотенуза равна $${c}$, а один из катетов равен $${a}$. Найдите площадь этого треугольника.`,
           ans: area,
-          sol: `По теореме Пифагора второй катет b = √(${c}² − ${a}²) = √(${c*c - a*a}) = ${b}. Площадь S = (a · b) / 2 = (${a} · ${b}) / 2 = ${area}.`
+          sol: `По теореме Пифагора второй катет: $b = \\sqrt{${c}^2 - ${a}^2} = \\sqrt{${c*c - a*a}} = ${b}$. Площадь: $S = \\frac{a \\cdot b}{2} = \\frac{${a} \\cdot ${b}}{2} = ${area}$.`
         };
       }
     }
@@ -1434,9 +1655,9 @@ const TRAINER_TASKS = [
         const x1 = rnd(-6, 8), y1 = rnd(-6, 8), x2 = rnd(-6, 8), y2 = rnd(-6, 8);
         const dot = x1*x2 + y1*y2;
         return {
-          text: `Даны векторы a(${x1}; ${y1}) и b(${x2}; ${y2}). Найдите скалярное произведение a · b.`,
+          text: `Даны векторы $\\vec{a}(${x1};\\, ${y1})$ и $\\vec{b}(${x2};\\, ${y2})$. Найдите скалярное произведение $\\vec{a} \\cdot \\vec{b}$.`,
           ans: dot,
-          sol: `Скалярное произведение равно сумме произведений соответствующих координат: a · b = (${x1})·(${x2}) + (${y1})·(${y2}) = ${x1*x2} + (${y1*y2}) = ${dot}.`
+          sol: `Скалярное произведение равно сумме произведений координат: $\\vec{a} \\cdot \\vec{b} = (${x1}) \\cdot (${x2}) + (${y1}) \\cdot (${y2}) = ${x1*x2} + (${y1*y2}) = ${dot}$.`
         };
       } else {
         const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
@@ -1444,9 +1665,9 @@ const TRAINER_TASKS = [
         const x1 = rnd(-4, 5), y1 = rnd(-4, 5);
         const x2 = x1 + dx, y2 = y1 + dy;
         return {
-          text: `Найдите длину вектора AB, если координаты его начала A(${x1}; ${y1}), а конца B(${x2}; ${y2}).`,
+          text: `Найдите длину вектора $\\vec{AB}$, если координаты его начала $A(${x1};\\, ${y1})$, а конца $B(${x2};\\, ${y2})$.`,
           ans: len,
-          sol: `Координаты вектора AB = (${x2} − (${x1}); ${y2} − (${y1})) = (${dx}; ${dy}). Длина |AB| = √(${dx}² + ${dy}²) = √${dx*dx+dy*dy} = ${len}.`
+          sol: `Координаты вектора $\\vec{AB} = (${x2} - (${x1});\\, ${y2} - (${y1})) = (${dx};\\, ${dy})$. Длина: $|\\vec{AB}| = \\sqrt{${dx}^2 + ${dy}^2} = \\sqrt{${dx*dx+dy*dy}} = ${len}$.`
         };
       }
     }
@@ -1459,24 +1680,24 @@ const TRAINER_TASKS = [
         const k = rnd(2, 5);
         const v1 = rnd(4, 15);
         return {
-          text: `Объём куба равен ${v1}. Найдите объём другого куба, ребро которого в ${k} раза больше.`,
+          text: `Объём куба равен $${v1}$. Найдите объём другого куба, ребро которого в $${k}$ раза больше.`,
           ans: v1 * k * k * k,
-          sol: `При увеличении всех линейных размеров в k = ${k} раз объём увеличивается в k³ = ${k**3} раз: V = ${v1} · ${k**3} = ${v1*k**3}.`
+          sol: `При увеличении линейных размеров в $k = ${k}$ раз объём увеличивается в $k^3 = ${k**3}$ раз: $V = ${v1} \\cdot ${k**3} = ${v1*k**3}$.`
         };
       } else if (type === 2) {
         const s = rnd(5, 18) * 3, h = rnd(4, 14);
         const v = (s * h) / 3;
         return {
-          text: `Основанием пирамиды является многоугольник площадью ${s}, а высота пирамиды равна ${h}. Найдите объём пирамиды.`,
+          text: `Основанием пирамиды является многоугольник площадью $${s}$, а высота пирамиды равна $${h}$. Найдите объём пирамиды.`,
           ans: v,
-          sol: `V = (1/3) · S_осн · h = (1/3) · ${s} · ${h} = ${s/3} · ${h} = ${v}.`
+          sol: `$V = \\frac{1}{3} S_{\\text{осн}} \\cdot h = \\frac{1}{3} \\cdot ${s} \\cdot ${h} = ${s/3} \\cdot ${h} = ${v}$.`
         };
       } else {
         const vCyl = rnd(6, 25) * 3;
         return {
-          text: `Цилиндр и конус имеют общие основание и высоту. Объём цилиндра равен ${vCyl}. Найдите объём конуса.`,
+          text: `Цилиндр и конус имеют общие основание и высоту. Объём цилиндра равен $${vCyl}$. Найдите объём конуса.`,
           ans: vCyl / 3,
-          sol: `Объём конуса в 3 раза меньше объёма цилиндра с тем же основанием и высотой: V_кон = ${vCyl} / 3 = ${vCyl/3}.`
+          sol: `Объём конуса в 3 раза меньше объёма цилиндра с тем же основанием и высотой: $V_{\\text{кон}} = \\frac{${vCyl}}{3} = ${vCyl/3}$.`
         };
       }
     }
@@ -1490,9 +1711,9 @@ const TRAINER_TASKS = [
       const good = n - bad;
       const p = Number((good / n).toFixed(4));
       return {
-        text: `В сборнике билетов по математике всего ${n} билетов, в ${bad} из них встречается вопрос по логарифмам. Найдите вероятность того, что в случайно выбранном билете школьнику НЕ достанется вопрос по логарифмам.`,
+        text: `В сборнике билетов по математике всего $${n}$ билетов, в $${bad}$ из них встречается вопрос по логарифмам. Найдите вероятность того, что в случайно выбранном билете школьнику НЕ достанется вопрос по логарифмам.`,
         ans: p,
-        sol: `Билетов без логарифмов: ${n} − ${bad} = ${good}. Вероятность P = ${good} / ${n} = ${fmtNum(p)}.`
+        sol: `Билетов без логарифмов: $${n} - ${bad} = ${good}$. Вероятность: $P = \\frac{${good}}{${n}} = ${fmtNum(p)}$.`
       };
     }
   },
@@ -1505,18 +1726,18 @@ const TRAINER_TASKS = [
         const p2 = rnd(2, 8) / 10;
         const ans = Number((1 - (1 - p1) * (1 - p2)).toFixed(4));
         return {
-          text: `Два автомата продают кофе. Вероятность того, что к вечеру кофе закончится в первом автомате, равна ${fmtNum(1-p1)}, во втором — ${fmtNum(1-p2)}. События независимы. Найдите вероятность того, что к вечеру кофе останется хотя бы в одном автомате.`,
+          text: `Два автомата продают кофе. Вероятность того, что к вечеру кофе закончится в первом автомате, равна $${fmtNum(1-p1)}$, во втором — $${fmtNum(1-p2)}$. События независимы. Найдите вероятность того, что к вечеру кофе останется хотя бы в одном автомате.`,
           ans: ans,
-          sol: `Вероятность, что кофе закончится в обоих автоматах: ${fmtNum(1-p1)} · ${fmtNum(1-p2)} = ${fmtNum((1-p1)*(1-p2))}. Противоположное событие (останется хотя бы в одном): 1 − ${fmtNum((1-p1)*(1-p2))} = ${fmtNum(ans)}.`
+          sol: `Вероятность, что кофе закончится в обоих автоматах: $${fmtNum(1-p1)} \\cdot ${fmtNum(1-p2)} = ${fmtNum((1-p1)*(1-p2))}$. Противоположное событие: $P = 1 - ${fmtNum((1-p1)*(1-p2))} = ${fmtNum(ans)}$.`
         };
       } else {
         const p = pick([0.6, 0.7, 0.8, 0.9]);
         const q = Number((1 - p).toFixed(2));
         const ans = Number((p * q).toFixed(4));
         return {
-          text: `Стрелок попадает в мишень с вероятностью ${fmtNum(p)} при каждом выстреле. Найдите вероятность того, что при двух выстрелах он попадёт в первый раз и промахнётся во второй.`,
+          text: `Стрелок попадает в мишень с вероятностью $${fmtNum(p)}$ при каждом выстреле. Найдите вероятность того, что при двух выстрелах он попадёт в первый раз и промахнётся во второй.`,
           ans: ans,
-          sol: `Вероятность промаха q = 1 − ${fmtNum(p)} = ${fmtNum(q)}. Для независимых выстрелов P = ${fmtNum(p)} · ${fmtNum(q)} = ${fmtNum(ans)}.`
+          sol: `Вероятность промаха: $q = 1 - ${fmtNum(p)} = ${fmtNum(q)}$. Для независимых выстрелов: $P = ${fmtNum(p)} \\cdot ${fmtNum(q)} = ${fmtNum(ans)}$.`
         };
       }
     }
@@ -1531,9 +1752,9 @@ const TRAINER_TASKS = [
         const shift = rnd(1, 9);
         const x = k + shift;
         return {
-          text: `Найдите корень уравнения ${base}^(x − ${shift}) = ${base**k}.`,
+          text: `Найдите корень уравнения: $${base}^{x - ${shift}} = ${base**k}$.`,
           ans: x,
-          sol: `Представим правую часть как степень с основанием ${base}: ${base**k} = ${base}^${k}. Тогда x − ${shift} = ${k} ⇒ x = ${x}.`
+          sol: `Представим правую часть как степень с основанием $${base}$: $${base**k} = ${base}^{${k}}$. Тогда $x - ${shift} = ${k} \\Rightarrow x = ${x}$.`
         };
       } else if (type === 2) {
         const base = pick([2, 3, 4, 5]);
@@ -1541,18 +1762,18 @@ const TRAINER_TASKS = [
         const a = rnd(2, 9);
         const x = base**k - a;
         return {
-          text: `Найдите корень уравнения log_${base}(x + ${a}) = ${k}.`,
+          text: `Найдите корень уравнения: $\\log_{${base}}(x + ${a}) = ${k}$.`,
           ans: x,
-          sol: `По определению логарифма x + ${a} = ${base}^${k} = ${base**k}, откуда x = ${base**k} − ${a} = ${x}.`
+          sol: `По определению логарифма: $x + ${a} = ${base}^{${k}} = ${base**k} \\Rightarrow x = ${base**k} - ${a} = ${x}$.`
         };
       } else {
         const r = rnd(3, 11);
         const c = rnd(2, 15);
         const x = r*r - c;
         return {
-          text: `Найдите корень уравнения √(x + ${c}) = ${r}.`,
+          text: `Найдите корень уравнения: $\\sqrt{x + ${c}} = ${r}$.`,
           ans: x,
-          sol: `Возведём обе части в квадрат: x + ${c} = ${r*r} ⇒ x = ${r*r} − ${c} = ${x}.`
+          sol: `Возведём обе части в квадрат: $x + ${c} = ${r*r} \\Rightarrow x = ${r*r} - ${c} = ${x}$.`
         };
       }
     }
@@ -1566,35 +1787,34 @@ const TRAINER_TASKS = [
         const p1 = rnd(4, 9), p2 = rnd(3, 7), p3 = p1 + p2 - rnd(1, 3);
         const diff = p1 + p2 - p3;
         return {
-          text: `Найдите значение выражения (${a}^${p1} · ${a}^${p2}) / ${a}^${p3}.`,
+          text: `Найдите значение выражения: $$\\frac{${a}^{${p1}} \\cdot ${a}^{${p2}}}{${a}^{${p3}}}$$`,
           ans: a**diff,
-          sol: `По свойствам степеней: ${a}^(${p1} + ${p2} − ${p3}) = ${a}^${diff} = ${a**diff}.`
+          sol: `По свойствам степеней: $${a}^{${p1} + ${p2} - ${p3}} = ${a}^{${diff}} = ${a**diff}$.`
         };
       } else if (type === 2) {
         const b = pick([2, 3, 4, 5]);
         const k1 = rnd(1, 3), k2 = rnd(1, 2);
         const x = b**k1, y = b**k2;
         return {
-          text: `Найдите значение выражения log_${b}(${x}) + log_${b}(${y}).`,
+          text: `Найдите значение выражения: $\\log_{${b}}${x} + \\log_{${b}}${y}$.`,
           ans: k1 + k2,
-          sol: `log_${b}(${x}) = ${k1}, log_${b}(${y}) = ${k2}. Сумма равна ${k1} + ${k2} = ${k1+k2}.`
+          sol: `$\\log_{${b}}${x} = ${k1}$, $\\log_{${b}}${y} = ${k2}$. Сумма равна $${k1} + ${k2} = ${k1+k2}$.`
         };
       } else {
         const k = rnd(2, 9);
         const ang = pick([15, 22.5, 75]);
-        const dbl = ang * 2;
-        if (dbl === 30) {
+        if (ang === 15) {
           return {
-            text: `Найдите значение выражения ${k * 4} · sin(15°) · cos(15°).`,
+            text: `Найдите значение выражения: $${k * 4}\\sin 15^\\circ \\cdot \\cos 15^\\circ$.`,
             ans: k,
-            sol: `По формуле синуса двойного угла 2·sin(15°)·cos(15°) = sin(30°) = 0,5. Тогда ${k*4}·sin(15°)·cos(15°) = ${k*2}·sin(30°) = ${k*2}·0,5 = ${k}.`
+            sol: `По формуле синуса двойного угла $2\\sin 15^\\circ \\cos 15^\\circ = \\sin 30^\\circ = \\frac{1}{2}$. Тогда $${k*2} \\cdot \\sin 30^\\circ = ${k*2} \\cdot \\frac{1}{2} = ${k}$.`
           };
         } else {
           const val = pick([3, 4, 5, 6, 8]);
           return {
-            text: `Найдите значение выражения ${val} · (sin²(37°) + cos²(37°)).`,
+            text: `Найдите значение выражения: $${val}(\\sin^2 37^\\circ + \\cos^2 37^\\circ)$.`,
             ans: val,
-            sol: `По основному тригонометрическому тождеству sin²α + cos²α = 1. Значит выражение равно ${val} · 1 = ${val}.`
+            sol: `По основному тригонометрическому тождеству $\\sin^2\\alpha + \\cos^2\\alpha = 1$. Значит выражение равно $${val} \\cdot 1 = ${val}$.`
           };
         }
       }
@@ -1607,18 +1827,19 @@ const TRAINER_TASKS = [
       if (type === 1) {
         const a = rnd(1, 5), b = rnd(-8, 8), x0 = rnd(1, 4);
         const k = 2 * a * x0 + b;
+        const bStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
         return {
-          text: `Прямая y = kx + c является касательной к графику функции f(x) = ${a}x² ${b>=0?'+ '+b:'− '+Math.abs(b)}x + 7 в точке с абсциссой x₀ = ${x0}. Найдите угловой коэффициент k этой касательной.`,
+          text: `Прямая $y = kx + c$ является касательной к графику функции $f(x) = ${a}x^2 ${bStr}x + 7$ в точке с абсциссой $x_0 = ${x0}$. Найдите угловой коэффициент $k$ этой касательной.`,
           ans: k,
-          sol: `По геометрическому смыслу производной k = f'(x₀). Находим f'(x) = ${2*a}x ${b>=0?'+ '+b:'− '+Math.abs(b)}. Подставляем x₀ = ${x0}: k = ${2*a}·${x0} ${b>=0?'+ '+b:'− '+Math.abs(b)} = ${k}.`
+          sol: `По геометрическому смыслу производной $k = f'(x_0)$. Находим $f'(x) = ${2*a}x ${bStr}$. Подставляем $x_0 = ${x0}$: $k = ${2*a} \\cdot ${x0} ${bStr} = ${k}$.`
         };
       } else {
         const a = rnd(1, 4), b = rnd(2, 10), t0 = rnd(1, 5);
         const v = 2 * a * t0 + b;
         return {
-          text: `Материальная точка движется прямолинейно по закону x(t) = ${a}t² + ${b}t + 5 (x — в метрах, t — в секундах). Найдите её скорость в момент времени t = ${t0} с.`,
+          text: `Материальная точка движется прямолинейно по закону $x(t) = ${a}t^2 + ${b}t + 5$ ($x$ — в метрах, $t$ — в секундах). Найдите её скорость в момент времени $t = ${t0}$ с.`,
           ans: v,
-          sol: `Скорость — это производная координаты по времени: v(t) = x'(t) = ${2*a}t + ${b}. При t = ${t0}: v(${t0}) = ${2*a}·${t0} + ${b} = ${v} м/с.`
+          sol: `Скорость — производная координаты: $v(t) = x'(t) = ${2*a}t + ${b}$. При $t = ${t0}$: $v(${t0}) = ${2*a} \\cdot ${t0} + ${b} = ${v}$ м/с.`
         };
       }
     }
@@ -1630,9 +1851,9 @@ const TRAINER_TASKS = [
       const t = rnd(3, 12);
       const s = (a * t * t) / 2;
       return {
-        text: `Автомобиль, трогаясь с места, движется с постоянным ускорением a = ${a} м/с². Пройденный путь вычисляется по формуле S = at² / 2. Определите, через сколько секунд автомобиль пройдёт путь S = ${s} м.`,
+        text: `Автомобиль, трогаясь с места, движется с постоянным ускорением $a = ${a}$ м/с². Пройденный путь вычисляется по формуле $S = \\frac{at^2}{2}$. Определите, через сколько секунд автомобиль пройдёт путь $S = ${s}$ м.`,
         ans: t,
-        sol: `Подставим данные: ${s} = (${a} · t²) / 2 ⇒ t² = ${(2*s)/a} ⇒ t = ${t} с (t > 0).`
+        sol: `Подставим данные: $${s} = \\frac{${a} \\cdot t^2}{2} \\Rightarrow t^2 = ${(2*s)/a} \\Rightarrow t = ${t}$ с (так как $t > 0$).`
       };
     }
   },
@@ -1645,31 +1866,30 @@ const TRAINER_TASKS = [
         const t = rnd(2, 5);
         const dist = (v1 + v2) * t;
         return {
-          text: `Из двух городов навстречу друг другу одновременно выехали два автомобиля со скоростями ${v1} км/ч и ${v2} км/ч. Расстояние между городами равно ${dist} км. Через сколько часов они встретятся?`,
+          text: `Из двух городов навстречу друг другу одновременно выехали два автомобиля со скоростями $${v1}$ км/ч и $${v2}$ км/ч. Расстояние между городами равно $${dist}$ км. Через сколько часов они встретятся?`,
           ans: t,
-          sol: `Скорость сближения v = ${v1} + ${v2} = ${v1+v2} км/ч. Время до встречи t = ${dist} / ${v1+v2} = ${t} ч.`
+          sol: `Скорость сближения: $v = ${v1} + ${v2} = ${v1+v2}$ км/ч. Время до встречи: $t = \\frac{${dist}}{${v1+v2}} = ${t}$ ч.`
         };
       } else {
         const m1 = pick([2, 4, 5, 6, 8]);
         const m2 = pick([2, 4, 5, 6, 8]);
         const c1 = pick([10, 20, 30]);
         const c2 = pick([40, 50, 60]);
-        // ensure clean decimal
         const totalM = m1 + m2;
         const mix = (m1 * c1 + m2 * c2) / totalM;
         if (!Number.isInteger(mix * 10)) {
           const mm = 4;
           const res = (c1 + c2) / 2;
           return {
-            text: `Смешали ${mm} кг ${c1}-процентного раствора кислоты с ${mm} кг ${c2}-процентного раствора той же кислоты. Сколько процентов составляет концентрация получившегося раствора?`,
+            text: `Смешали $${mm}$ кг $${c1}\\%$-го раствора кислоты с $${mm}$ кг $${c2}\\%$-го раствора той же кислоты. Сколько процентов составляет концентрация получившегося раствора?`,
             ans: res,
-            sol: `Массы равны, поэтому концентрация равна среднему арифметическому: (${c1} + ${c2}) / 2 = ${res}%.`
+            sol: `Массы равны, поэтому концентрация равна среднему арифметическому: $\\frac{${c1} + ${c2}}{2} = ${res}\\%$.`
           };
         }
         return {
-          text: `Смешали ${m1} кг ${c1}-процентного раствора кислоты с ${m2} кг ${c2}-процентного раствора. Сколько процентов составляет концентрация получившегося раствора?`,
+          text: `Смешали $${m1}$ кг $${c1}\\%$-го раствора кислоты с $${m2}$ кг $${c2}\\%$-го раствора. Сколько процентов составляет концентрация получившегося раствора?`,
           ans: mix,
-          sol: `Кислоты в смеси: ${m1}·${c1}% + ${m2}·${c2}% = ${m1*c1 + m2*c2} (%·кг). Делим на общую массу ${totalM} кг: ${m1*c1 + m2*c2} / ${totalM} = ${fmtNum(mix)}%.`
+          sol: `Концентрация смеси: $\\omega = \\frac{${m1} \\cdot ${c1} + ${m2} \\cdot ${c2}}{${totalM}} = \\frac{${m1*c1 + m2*c2}}{${totalM}} = ${fmtNum(mix)}\\%$.`
         };
       }
     }
@@ -1683,10 +1903,11 @@ const TRAINER_TASKS = [
       const y1 = k * x1 + b, y2 = k * x2 + b;
       const xq = rnd(5, 10);
       const yq = k * xq + b;
+      const bStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
       return {
-        text: `График линейной функции f(x) = kx + b проходит через точки A(${x1}; ${y1}) и B(${x2}; ${y2}). Найдите значение f(${xq}).`,
+        text: `График линейной функции $f(x) = kx + b$ проходит через точки $A(${x1};\\, ${y1})$ и $B(${x2};\\, ${y2})$. Найдите значение $f(${xq})$.`,
         ans: yq,
-        sol: `Угловой коэффициент k = (${y2} − (${y1})) / (${x2} − (${x1})) = ${y2-y1} / ${x2-x1} = ${k}. Из y₁ = kx₁ + b находим b = ${y1} − (${k})·(${x1}) = ${b}. Тогда f(${xq}) = ${k}·${xq} ${b>=0?'+ '+b:'− '+Math.abs(b)} = ${yq}.`
+        sol: `Угловой коэффициент: $k = \\frac{${y2} - (${y1})}{${x2} - (${x1})} = \\frac{${y2-y1}}{${x2-x1}} = ${k}$. Находим $b = ${y1} - (${k}) \\cdot (${x1}) = ${b}$. Тогда $f(${xq}) = ${k} \\cdot ${xq} ${bStr} = ${yq}$.`
       };
     }
   },
@@ -1699,17 +1920,18 @@ const TRAINER_TASKS = [
         const a = rnd(1, 4);
         const b = -2 * a * x0;
         const c = rnd(1, 15);
+        const bStr = b >= 0 ? `+ ${b}` : `- ${Math.abs(b)}`;
         return {
-          text: `Найдите точку минимума функции y = ${a}x² ${b>=0?'+ '+b:'− '+Math.abs(b)}x + ${c}.`,
+          text: `Найдите точку минимума функции $y = ${a}x^2 ${bStr}x + ${c}$.`,
           ans: x0,
-          sol: `Находим производную: y' = ${2*a}x ${b>=0?'+ '+b:'− '+Math.abs(b)} = 0 ⇒ x = ${-b} / ${2*a} = ${x0}. Так как ветви параболы направлены вверх (a = ${a} > 0), x = ${x0} — точка минимума.`
+          sol: `Находим производную: $y' = ${2*a}x ${bStr} = 0 \\Rightarrow x = \\frac{${-b}}{${2*a}} = ${x0}$. Так как ветви параболы направлены вверх ($a = ${a} > 0$), $x = ${x0}$ — точка минимума.`
         };
       } else {
         const x0 = rnd(2, 12);
         return {
-          text: `Найдите точку максимума функции y = ln(x + ${15 - x0}) − x + 7.`,
+          text: `Найдите точку максимума функции $y = \\ln(x + ${15 - x0}) - x + 7$.`,
           ans: x0 - 14,
-          sol: `y' = 1 / (x + ${15-x0}) − 1 = 0 ⇒ x + ${15-x0} = 1 ⇒ x = ${x0 - 14}. При переходе через эту точку производная меняет знак с «+» на «−», значит это точка максимума.`
+          sol: `$y' = \\frac{1}{x + ${15-x0}} - 1 = 0 \\Rightarrow x + ${15-x0} = 1 \\Rightarrow x = ${x0 - 14}$. Производная меняет знак с «+» на «−», значит это точка максимума.`
         };
       }
     }
@@ -1753,14 +1975,14 @@ function nextTrainerProblem() {
       trCurrentProb = null;
       document.getElementById("trTaskNum").textContent = "Ошибки";
       document.getElementById("trTaskTitle").textContent = "Очередь пуста!";
-      document.getElementById("trProblemText").textContent = "🎉 Все ошибки разобраны! Переключайся на любое задание №1–12.";
+      document.getElementById("trProblemText").innerHTML = "🎉 Все ошибки разобраны! Переключайся на любое задание №1–12.";
       return;
     }
     const m = state.mistakes[0];
     trCurrentProb = { ...m, fromMistakes: true };
     document.getElementById("trTaskNum").textContent = "⚠️ №" + m.taskNum;
     document.getElementById("trTaskTitle").textContent = "Работа над ошибками";
-    document.getElementById("trProblemText").textContent = m.text;
+    document.getElementById("trProblemText").innerHTML = fmtMath(m.text);
     return;
   }
 
@@ -1769,7 +1991,7 @@ function nextTrainerProblem() {
   trCurrentProb = { taskNum: def.num, ...p, fromMistakes: false };
   document.getElementById("trTaskNum").textContent = "№" + def.num;
   document.getElementById("trTaskTitle").textContent = def.name;
-  document.getElementById("trProblemText").textContent = p.text;
+  document.getElementById("trProblemText").innerHTML = fmtMath(p.text);
 }
 
 function checkTrainerAnswer() {
@@ -1808,7 +2030,7 @@ document.getElementById("trNextBtn").onclick = nextTrainerProblem;
 document.getElementById("trSolBtn").onclick = () => {
   if (!trCurrentProb) return;
   const sol = document.getElementById("trSolution");
-  sol.innerHTML = `<div class="sol-box"><b>Ответ:</b> ${fmtNum(trCurrentProb.ans)}<br><br>${esc(trCurrentProb.sol)}</div>`;
+  sol.innerHTML = `<div class="sol-box"><b>Ответ:</b> ${fmtNum(trCurrentProb.ans)}<br><br>${fmtMath(trCurrentProb.sol)}</div>`;
   sol.style.display = "block";
 };
 document.getElementById("mistakesModeBtn").onclick = () => {
@@ -1821,101 +2043,169 @@ document.getElementById("mistakesModeBtn").onclick = () => {
 // ================= CHEATSHEET =================
 const CHEATS = [
   {
-    title: "📐 Планиметрия (№1 и №17)",
+    cat: "planim", short: "Планиметрия", badge: "№1 и №17",
+    title: "📐 Планиметрия",
     items: [
-      "<b>Площадь треугольника:</b> S = ½ah = ½ab·sinγ = √(p(p−a)(p−b)(p−c)) = pr = abc/(4R)",
-      "<b>Теорема синусов:</b> a / sinA = b / sinB = c / sinC = 2R",
-      "<b>Теорема косинусов:</b> c² = a² + b² − 2ab·cosγ",
-      "<b>Трапеция:</b> S = (a + b)/2 · h, средняя линия m = (a + b)/2",
-      "<b>Окружность:</b> вписанный угол = ½ дуги; касательная ⊥ радиусу; отрезки касательных из одной точки равны",
-      "<b>Теорема Менелая / Чевы (№17):</b> (AM/MB)·(BK/KC)·(CL/LA) = 1"
+      { label: "Площадь треугольника (основные)", tex: "S = \\frac{1}{2}ah = \\frac{1}{2}ab\\sin\\gamma = pr = \\frac{abc}{4R}" },
+      { label: "Формула Герона", tex: "S = \\sqrt{p(p-a)(p-b)(p-c)}", note: "где $p = \\frac{a+b+c}{2}$ — полупериметр" },
+      { label: "Теорема синусов", tex: "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R" },
+      { label: "Теорема косинусов", tex: "c^2 = a^2 + b^2 - 2ab\\cos\\gamma" },
+      { label: "Площадь и средняя линия трапеции", tex: "S = \\frac{a+b}{2}\\cdot h, \\quad m = \\frac{a+b}{2}" },
+      { label: "Теорема Менелая (№17)", tex: "\\frac{AM}{MB}\\cdot\\frac{BK}{KC}\\cdot\\frac{CL}{LA} = 1", note: "для прямой, пересекающей стороны треугольника (или их продолжения)" }
     ]
   },
   {
-    title: "↗️ Векторы (№2)",
+    cat: "vec", short: "Векторы", badge: "№2",
+    title: "↗️ Векторы на плоскости",
     items: [
-      "<b>Координаты вектора AB:</b> (x₂ − x₁; y₂ − y₁)",
-      "<b>Длина вектора a(x; y):</b> |a| = √(x² + y²)",
-      "<b>Скалярное произведение:</b> a·b = x₁x₂ + y₁y₂ = |a|·|b|·cosφ",
-      "<b>Условие перпендикулярности:</b> a ⊥ b ⇔ x₁x₂ + y₁y₂ = 0"
+      { label: "Координаты вектора по двум точкам", tex: "\\vec{AB} = (x_2 - x_1;\\; y_2 - y_1)" },
+      { label: "Длина (модуль) вектора", tex: "|\\vec{a}| = \\sqrt{x^2 + y^2}" },
+      { label: "Скалярное произведение", tex: "\\vec{a}\\cdot\\vec{b} = x_1x_2 + y_1y_2 = |\\vec{a}|\\cdot|\\vec{b}|\\cdot\\cos\\varphi" },
+      { label: "Косинус угла между векторами", tex: "\\cos\\varphi = \\frac{x_1x_2 + y_1y_2}{\\sqrt{x_1^2+y_1^2}\\cdot\\sqrt{x_2^2+y_2^2}}" },
+      { label: "Условие перпендикулярности", tex: "\\vec{a}\\perp\\vec{b} \\Leftrightarrow x_1x_2 + y_1y_2 = 0" }
     ]
   },
   {
-    title: "🧊 Стереометрия (№3 и №14)",
+    cat: "stereo", short: "Стереометрия", badge: "№3 и №14",
+    title: "🧊 Стереометрия и координаты",
     items: [
-      "<b>Призма / Цилиндр:</b> V = S_осн · h; S_бок(цил) = 2πRh",
-      "<b>Пирамида / Конус:</b> V = ⅓ · S_осн · h; S_бок(кон) = πRl",
-      "<b>Шар и сфера:</b> V = (4/3)πR³; S_сф = 4πR²",
-      "<b>Подобие тел (коэфф. k):</b> S₂/S₁ = k², V₂/V₁ = k³",
-      "<b>Метод координат (№14):</b> cos∠(n₁, n₂) = |n₁·n₂| / (|n₁|·|n₂|); d(M, α) = |Ax₀+By₀+Cz₀+D| / √(A²+B²+C²)"
+      { label: "Призма и цилиндр", tex: "V = S_{\\text{осн}}\\cdot h, \\quad S_{\\text{бок.цил}} = 2\\pi Rh" },
+      { label: "Пирамида и конус", tex: "V = \\frac{1}{3}S_{\\text{осн}}\\cdot h, \\quad S_{\\text{бок.кон}} = \\pi Rl" },
+      { label: "Шар и сфера", tex: "V = \\frac{4}{3}\\pi R^3, \\quad S_{\\text{сф}} = 4\\pi R^2" },
+      { label: "Подобие тел (коэффициент k)", tex: "\\frac{S_2}{S_1} = k^2, \\quad \\frac{V_2}{V_1} = k^3" },
+      { label: "Расстояние от точки до плоскости (№14)", tex: "d(M, \\alpha) = \\frac{|Ax_0 + By_0 + Cz_0 + D|}{\\sqrt{A^2 + B^2 + C^2}}" },
+      { label: "Угол между плоскостями (№14)", tex: "\\cos\\varphi = \\frac{|\\vec{n}_1\\cdot\\vec{n}_2|}{|\\vec{n}_1|\\cdot|\\vec{n}_2|}" }
     ]
   },
   {
-    title: "🌀 Тригонометрия (№7 и №13)",
+    cat: "trig", short: "Тригонометрия", badge: "№7 и №13",
+    title: "🌀 Тригонометрия",
     items: [
-      "<b>Основное тождество:</b> sin²α + cos²α = 1; 1 + tg²α = 1/cos²α",
-      "<b>Двойной угол:</b> sin2α = 2sinα·cosα; cos2α = cos²α − sin²α = 2cos²α − 1 = 1 − 2sin²α",
-      "<b>Формулы сложения:</b> sin(α±β) = sinα·cosβ ± cosα·sinβ; cos(α±β) = cosα·cosβ ∓ sinα·sinβ",
-      "<b>Корни уравнений:</b> cos x = a ⇒ x = ±arccos(a) + 2πk; sin x = a ⇒ x = (−1)ⁿarcsin(a) + πn; tg x = a ⇒ x = arctg(a) + πk",
-      `<table class="trig-table"><tr><th>α</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th></tr><tr><td>sin</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr><tr><td>cos</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr><tr><td>tg</td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>—</td></tr></table>`
+      { label: "Основные тождества", tex: "\\sin^2\\alpha + \\cos^2\\alpha = 1, \\quad 1 + \\tg^2\\alpha = \\frac{1}{\\cos^2\\alpha}" },
+      { label: "Синус и косинус двойного угла", tex: "\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha" },
+      { label: "Три формы косинуса двойного угла", tex: "\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha = 2\\cos^2\\alpha - 1 = 1 - 2\\sin^2\\alpha" },
+      { label: "Формулы сложения", tex: "\\sin(\\alpha\\pm\\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta", note: "$\\cos(\\alpha\\pm\\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$" },
+      { label: "Корни простейших уравнений", tex: "\\cos x = a \\Rightarrow x = \\pm\\arccos a + 2\\pi k", note: "$\\sin x = a \\Rightarrow x = (-1)^n\\arcsin a + \\pi n$, $\\tg x = a \\Rightarrow x = \\arctg a + \\pi k$" },
+      {
+        label: "Табличные значения углов",
+        table: [
+          ["\\alpha", "0", "\\frac{\\pi}{6}", "\\frac{\\pi}{4}", "\\frac{\\pi}{3}", "\\frac{\\pi}{2}"],
+          ["\\sin\\alpha", "0", "\\frac{1}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{\\sqrt{3}}{2}", "1"],
+          ["\\cos\\alpha", "1", "\\frac{\\sqrt{3}}{2}", "\\frac{\\sqrt{2}}{2}", "\\frac{1}{2}", "0"],
+          ["\\tg\\alpha", "0", "\\frac{\\sqrt{3}}{3}", "1", "\\sqrt{3}", "—"]
+        ]
+      }
     ]
   },
   {
-    title: "⚡ Степени и Логарифмы (№6, №7, №15)",
+    cat: "log", short: "Логарифмы", badge: "№6, №7, №15",
+    title: "⚡ Степени и логарифмы",
     items: [
-      "<b>Определение:</b> log_a(b) = c ⇔ a^c = b (a > 0, a ≠ 1, b > 0)",
-      "<b>Сумма / Разность:</b> log_a(xy) = log_a(x) + log_a(y); log_a(x/y) = log_a(x) − log_a(y)",
-      "<b>Степени:</b> log_(a^k)(b^m) = (m/k) · log_a(b)",
-      "<b>Переход к новому основанию:</b> log_a(b) = log_c(b) / log_c(a) = 1 / log_b(a)"
+      { label: "Определение и ОДЗ логарифма", tex: "\\log_a b = c \\Leftrightarrow a^c = b", note: "ОДЗ: $a > 0,\\; a \\neq 1,\\; b > 0$" },
+      { label: "Основное логарифмическое тождество", tex: "a^{\\log_a b} = b" },
+      { label: "Сумма и разность логарифмов", tex: "\\log_a x + \\log_a y = \\log_a(xy), \\quad \\log_a x - \\log_a y = \\log_a\\frac{x}{y}" },
+      { label: "Вынос степеней", tex: "\\log_{a^k}(b^m) = \\frac{m}{k}\\cdot\\log_a b", note: "при чётных степенях не забывай модуль!" },
+      { label: "Переход к новому основанию", tex: "\\log_a b = \\frac{\\log_c b}{\\log_c a} = \\frac{1}{\\log_b a}" }
     ]
   },
   {
-    title: "📈 Производная и Графики (№8 и №12)",
+    cat: "deriv", short: "Производная", badge: "№8 и №12",
+    title: "📈 Производная и касательная",
     items: [
-      "<b>Таблица:</b> (xⁿ)' = n·xⁿ⁻¹; (eˣ)' = eˣ; (aˣ)' = aˣ·ln a; (ln x)' = 1/x",
-      "<b>Тригонометрия:</b> (sin x)' = cos x; (cos x)' = −sin x; (tg x)' = 1/cos²x",
-      "<b>Правила:</b> (uv)' = u'v + uv'; (u/v)' = (u'v − uv')/v²; (f(g(x)))' = f'(g(x))·g'(x)",
-      "<b>Касательная:</b> y = f(x₀) + f'(x₀)(x − x₀); угловой коэфф. k = tgα = f'(x₀)"
+      { label: "Степенная, показательная и логарифм", tex: "(x^n)' = n\\cdot x^{n-1}, \\quad (e^x)' = e^x, \\quad (\\ln x)' = \\frac{1}{x}", note: "также $(a^x)' = a^x\\ln a$ и $(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}$" },
+      { label: "Тригонометрические производные", tex: "(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x, \\quad (\\tg x)' = \\frac{1}{\\cos^2 x}" },
+      { label: "Произведение и частное", tex: "(uv)' = u'v + uv', \\quad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}" },
+      { label: "Сложная функция", tex: "\\big(f(g(x))\\big)' = f'(g(x))\\cdot g'(x)" },
+      { label: "Уравнение касательной", tex: "y = f(x_0) + f'(x_0)(x - x_0)", note: "угловой коэффициент $k = \\tg\\alpha = f'(x_0)$" }
     ]
   },
   {
-    title: "⚖️ Метод рационализации (№15)",
+    cat: "rat", short: "Рационализация", badge: "№15",
+    title: "⚖️ Метод рационализации",
     items: [
-      "<b>Логарифм − Логарифм:</b> log_a(f) − log_a(g) ⇔ (a − 1)(f − g) на ОДЗ",
-      "<b>Логарифм с 0:</b> log_a(f) ⇔ (a − 1)(f − 1) на ОДЗ",
-      "<b>Показательные:</b> a^f − a^g ⇔ (a − 1)(f − g) при a > 0",
-      "<b>Модули и корни:</b> |f| − |g| ⇔ (f − g)(f + g); √f − √g ⇔ f − g (при f ≥ 0, g ≥ 0)"
+      { label: "Разность логарифмов", tex: "\\log_a f - \\log_a g \\Leftrightarrow (a - 1)(f - g)", note: "знак совпадает на ОДЗ ($a>0, a\\neq 1, f>0, g>0$)" },
+      { label: "Логарифм в сравнении с нулём", tex: "\\log_a f \\Leftrightarrow (a - 1)(f - 1)", note: "на ОДЗ логарифма" },
+      { label: "Разность показательных функций", tex: "a^f - a^g \\Leftrightarrow (a - 1)(f - g)", note: "при $a > 0$" },
+      { label: "Разность модулей и корней", tex: "|f| - |g| \\Leftrightarrow (f - g)(f + g), \\quad \\sqrt{f} - \\sqrt{g} \\Leftrightarrow f - g", note: "для корней при $f \\ge 0,\\; g \\ge 0$" }
     ]
   },
   {
-    title: "💰 Экономическая задача (№16)",
+    cat: "econ", short: "Экономика", badge: "№16",
+    title: "💰 Экономическая задача",
     items: [
-      "<b>Множитель роста:</b> k = 1 + r/100 (процентная ставка r%)",
-      "<b>Аннуитет (равные платежи X):</b> ((Sk − X)k − X)... = 0",
-      "<b>Дифференцированный кредит (n лет):</b> долг падает на S/n каждый период; сумма процентов = (r/100)·S·(n+1)/2",
-      "<b>Оптимизация:</b> выражаем целевую функцию через одну переменную и ищем max/min через производную или вершину параболы"
+      { label: "Коэффициент роста (процент r%)", tex: "k = 1 + \\frac{r}{100}" },
+      { label: "Аннуитет (равные платежи X за 3 года)", tex: "((Sk - X)k - X)k - X = 0" },
+      { label: "Дифференцированный кредит (переплата)", tex: "P_{\\text{проц}} = \\frac{r}{100}\\cdot S\\cdot\\frac{n + 1}{2}", note: "долг уменьшается равномерно на $\\frac{S}{n}$ каждый период ($n$ периодов)" },
+      { label: "Сумма арифметической прогрессии", tex: "S_n = \\frac{a_1 + a_n}{2}\\cdot n = \\frac{2a_1 + d(n-1)}{2}\\cdot n" }
     ]
   },
   {
-    title: "🎯 Параметры (№18) и Теория чисел (№19)",
+    cat: "hard", short: "№18 и №19", badge: "№18 и №19",
+    title: "🎯 Параметры и теория чисел",
     items: [
-      "<b>№18 Графика (xOy / xOa):</b> окружность (x−x₀)²+(y−y₀)² = R²; галка y = |x−a|; пучок прямых y = k(x−x₀)+y₀",
-      "<b>№18 Чётность:</b> если при замене x → −x уравнение не меняется, единственное решение ищем при x = 0 (обязательна проверка достаточности!)",
-      "<b>№19 Признаки делимости:</b> на 3 и 9 (сумма цифр), на 4 (2 последние цифры), на 11 (знакочередующаяся сумма цифр)",
-      "<b>№19 Пункт (в):</b> всегда связка «Оценка (неравенство) + Конкретный пример»"
+      { label: "Окружность на плоскости (№18)", tex: "(x - x_0)^2 + (y - y_0)^2 = R^2", note: "центр $(x_0;\\, y_0)$, радиус $R > 0$" },
+      { label: "Пучок прямых и «галка» (№18)", tex: "y = k(x - x_0) + y_0, \\quad y = |x - a| + b" },
+      { label: "Чётность в параметрах (№18)", tex: "f(-x) = f(x) \\Rightarrow \\text{единственный корень при } x = 0", note: "обязательно проверить достаточность найденных $a$!" },
+      { label: "Теория чисел — пункт «в» (№19)", tex: "\\text{Оценка (неравенство)} + \\text{Конкретный пример}", note: "признаки делимости: на 3 и 9 (сумма цифр), на 4 (2 последние цифры), на 11 (знакочередующаяся сумма)" }
     ]
   }
 ];
 
+let activeCheatCat = "all";
+
+function renderCheatTabs() {
+  const tabs = [["all", "Все разделы"], ...CHEATS.map(c => [c.cat, c.short])];
+  document.getElementById("cheatTabs").innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="chip${activeCheatCat === k ? " active" : ""}" data-ccat="${k}">${lbl}</button>`
+  ).join("");
+  document.querySelectorAll("[data-ccat]").forEach(b => {
+    b.onclick = () => {
+      activeCheatCat = b.dataset.ccat;
+      renderCheatTabs();
+      renderCheats(document.getElementById("cheatSearch").value);
+    };
+  });
+}
+
 function renderCheats(q = "") {
   const low = q.trim().toLowerCase();
-  const filtered = CHEATS.filter(c =>
-    !low || c.title.toLowerCase().includes(low) || c.items.some(i => i.toLowerCase().includes(low))
-  );
+  const filtered = CHEATS.filter(c => {
+    if (activeCheatCat !== "all" && c.cat !== activeCheatCat) return false;
+    if (!low) return true;
+    return c.title.toLowerCase().includes(low) ||
+      c.badge.toLowerCase().includes(low) ||
+      c.items.some(it =>
+        (it.label || "").toLowerCase().includes(low) ||
+        (it.tex || "").toLowerCase().includes(low) ||
+        (it.note || "").toLowerCase().includes(low)
+      );
+  });
+
   document.getElementById("cheatGrid").innerHTML = filtered.map(c => `
     <div class="cheat-card">
-      <h3>${c.title}</h3>
-      <ul class="formula-list">${c.items.map(i => `<li>${i}</li>`).join("")}</ul>
+      <div class="cheat-card-head">
+        <h3>${c.title}</h3>
+        <span class="cheat-badge">${c.badge}</span>
+      </div>
+      <ul class="formula-list">
+        ${c.items.map(it => {
+          if (it.table) {
+            const [head, ...rows] = it.table;
+            return `<li class="f-item">
+              <div class="f-label">${it.label}</div>
+              <table class="trig-table">
+                <thead><tr>${head.map(cell => `<th>${fmtEq(cell)}</th>`).join("")}</tr></thead>
+                <tbody>${rows.map(r => `<tr>${r.map(cell => `<td>${cell === "—" ? "—" : fmtEq(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </li>`;
+          }
+          return `<li class="f-item">
+            <div class="f-label">${it.label}</div>
+            ${fmtEq(it.tex, true)}
+            ${it.note ? `<div class="f-note">${fmtMath(it.note)}</div>` : ""}
+          </li>`;
+        }).join("")}
+      </ul>
     </div>
   `).join("") || `<div class="card" style="color:var(--muted)">Ничего не найдено.</div>`;
 }
@@ -1949,7 +2239,18 @@ async function loadLeaderboard() {
       body.innerHTML = `<tr><td colspan="7" style="color:var(--muted);text-align:center;padding:18px">Пока никого нет — ты будешь первым!</td></tr>`;
       return;
     }
-    const list = Object.values(all).filter(u => u && u.uid).sort((a, b) => (b.xp || 0) - (a.xp || 0));
+    const entries = Object.entries(all).filter(([k, u]) => u && typeof u === "object");
+    const ghosts = entries.filter(([k, u]) => {
+      const uid = u.uid || k;
+      const vCnt = u.doneCount ?? (u.done ? Object.keys(u.done).length : 0);
+      return uid !== state.uid && (u.xp || 0) === 0 && vCnt === 0 && (u.solved || 0) === 0;
+    });
+    const cleanBtn = document.getElementById("cleanDupsBtn");
+    if (cleanBtn) {
+      cleanBtn.style.display = ghosts.length > 0 ? "inline-flex" : "none";
+      cleanBtn.textContent = `🧹 Удалить пустые дубли (${ghosts.length})`;
+    }
+    const list = entries.map(([k, u]) => ({ ...u, uid: u.uid || k })).sort((a, b) => (b.xp || 0) - (a.xp || 0));
     body.innerHTML = list.map((u, idx) => {
       const r = idx + 1;
       const rc = r <= 3 ? ` rank-${r}` : "";
@@ -1975,6 +2276,7 @@ document.getElementById("saveNameBtn").onclick = () => {
   const v = document.getElementById("profileNameInput").value.trim();
   if (!v) return;
   state.name = v;
+  saveLocal();
   pushToFirebase().then(() => { renderRankStats(); loadLeaderboard(); });
   showToast("Имя сохранено: " + v);
 };
@@ -1988,6 +2290,7 @@ document.getElementById("switchIdBtn").onclick = async () => {
     showToast("✅ Профиль загружен из Firebase!");
   } else {
     state.uid = id;
+    saveLocal();
     await pushToFirebase();
     renderRankStats(); loadLeaderboard();
     showToast("Создан новый профиль с ID: " + id);
@@ -2011,6 +2314,31 @@ document.getElementById("forceSyncBtn").onclick = async () => {
 };
 
 document.getElementById("refreshLbBtn").onclick = loadLeaderboard;
+
+document.getElementById("cleanDupsBtn").onclick = async () => {
+  const btn = document.getElementById("cleanDupsBtn");
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${FB_URL}/${FB_BRANCH}.json`);
+    const all = await res.json();
+    if (!all) return;
+    const toDelete = Object.entries(all).filter(([k, u]) => {
+      if (!u || typeof u !== "object") return true;
+      const uid = u.uid || k;
+      const vCnt = u.doneCount ?? (u.done ? Object.keys(u.done).length : 0);
+      return uid !== state.uid && (u.xp || 0) === 0 && vCnt === 0 && (u.solved || 0) === 0;
+    });
+    await Promise.all(toDelete.map(([k]) =>
+      fetch(`${FB_URL}/${FB_BRANCH}/${encodeURIComponent(k)}.json`, { method: "DELETE" })
+    ));
+    showToast(`🧹 Удалено пустых дублей: ${toDelete.length}`);
+    await loadLeaderboard();
+  } catch (e) {
+    showToast("Ошибка при очистке дублей");
+  } finally {
+    btn.disabled = false;
+  }
+};
 
 document.getElementById("exportJsonBtn").onclick = () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -2064,6 +2392,7 @@ document.getElementById("backdrop").onclick = closeMobileMenu;
 // ================= INIT =================
 (async function init() {
   loadLocal();
+  renderCheatTabs();
   renderCheats();
   renderTrainerGrid();
   nextTrainerProblem();
